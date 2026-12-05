@@ -1,28 +1,55 @@
-<% @recipe.each_slice(3) do |recipes| %>
-  <div class="row">
-    <% recipes.each do |recipe| %>
-      <div class="col-md-4">
-        <div class="recipe">
-          <div class="image_wrapper">
-            <%= link_to recipe do %>
-              <%= image_tag recipe.image.variant(:medium), alt: recipe.title if recipe.image.attached? %>
-            <% end %>
-          </div>
-          <h2>
-            <%= link_to recipe.description, recipe %>
-          </h2>
-          <h4>
-           <span class="label label-success">
-            <%= recipe.created_at.strftime("%b %d, %Y") %>
-            </span>
-          </h4>
-          
-        </div>
+<% search = params[:search].presence %>
+<% region = [ @district, @state ].compact.uniq.join(", ").presence %>
+<% content_for :title, search ? "“#{search}”" : (@location ? "Restaurants near #{@location.me? ? 'you' : @location.label}" : (region ? "Restaurants in #{region}" : "Explore restaurants")) %>
+
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Explore</p>
+    <% if search %>
+      <h1 class="page-head__title">Results for “<%= search %>”</h1>
+    <% elsif @location %>
+      <h1 class="page-head__title">Near <%= @location.me? ? "you" : @location.label %></h1>
+    <% elsif region %>
+      <h1 class="page-head__title">In <%= @district || @state %></h1>
+    <% else %>
+      <h1 class="page-head__title">All restaurants</h1>
+    <% end %>
+    <p class="page-head__lead">
+      <% if @location %>
+        <%= pluralize(@recipes.total_entries, "restaurant") %> within <%= @location.radius_km %> km<%= " of #{@location.label}" if search %>, nearest first
+      <% elsif region %>
+        <%= pluralize(@recipes.total_entries, "restaurant") %> in <%= region %><%= ", newest first" unless search %>
+      <% elsif search %>
+        <%= pluralize(@recipes.total_entries, "restaurant") %> found
+      <% else %>
+        <%= pluralize(@recipes.total_entries, "place") %> to try, newest first.
+      <% end %>
+      <% if search %>· <%= link_to "Clear search", recipes_path(request.query_parameters.slice("near", "radius", "lat", "lng", "state", "district")) %><% end %>
+    </p>
+
+    <%= render "location_filter", search: search %>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="container">
+    <% if @recipes.any? %>
+      <div class="card-grid">
+        <%= render partial: "card", collection: @recipes, as: :recipe %>
+      </div>
+      <%= will_paginate @recipes, class: "pagination", previous_label: "← Previous", next_label: "Next →",
+                                  inner_window: 1, outer_window: 0, "aria-label": "Pagination" %>
+    <% else %>
+      <div class="empty">
+        <span class="empty__icon"><%= icon(@location ? :pin : :search) %></span>
+        <h2>Nothing matches that yet</h2>
+        <% if @location %>
+          <p>No restaurants within <%= @location.radius_km %> km. Try a bigger radius or another area.</p>
+        <% else %>
+          <p>Try a dish, a neighbourhood or a shorter word.</p>
+        <% end %>
+        <%= link_to "Browse everything", recipes_path, class: "btn btn--ghost" %>
       </div>
     <% end %>
-    
   </div>
- 
-<% end %>
-
-<%= will_paginate @recipe %>
+</section>

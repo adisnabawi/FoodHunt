@@ -1,0 +1,76 @@
+<%# Every choice is a plain link, so filtering works without JS. "Near me"
+    needs the browser's position, so it is a small form that JS completes.
+    Region (state/district) and nearby (point + radius) are alternatives. %>
+<% base = { search: search }.compact %>
+<% radius = @radius_km == Geo::DEFAULT_RADIUS_KM ? nil : @radius_km %>
+<% anywhere = !@location && !@state && params[:near] != "me" %>
+<div class="location-filter" aria-label="Filter by location" role="group">
+  <div class="location-filter__row">
+    <span class="location-filter__label"><%= icon :store %> Region</span>
+    <div class="chips" data-chips>
+      <%= link_to "Anywhere", recipes_path(base), class: [ "chip", ("is-active" if anywhere) ],
+                                                 "aria-current": (anywhere ? "true" : nil) %>
+      <% @regions.each_key do |state| %>
+        <% active = @state == state %>
+        <%= link_to state, recipes_path(base.merge(state: state.parameterize)),
+                    class: [ "chip", ("is-active" if active) ], "aria-current": (active && !@district ? "true" : nil) %>
+      <% end %>
+    </div>
+  </div>
+
+  <% districts = @state ? @regions[@state] : [] %>
+  <% if districts.size > 1 || (districts.one? && districts.first != @state) %>
+    <div class="location-filter__row">
+      <span class="location-filter__label">District</span>
+      <div class="segmented" role="group" aria-label="District in <%= @state %>">
+        <%= link_to "All of #{@state}", recipes_path(base.merge(state: @state.parameterize)),
+                    class: [ "segmented__item", ("is-active" unless @district) ] %>
+        <% districts.each do |district| %>
+          <%= link_to district, recipes_path(base.merge(state: @state.parameterize, district: district.parameterize)),
+                      class: [ "segmented__item", ("is-active" if @district == district) ],
+                      "aria-current": (@district == district ? "true" : nil) %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="location-filter__row">
+    <span class="location-filter__label"><%= icon :pin %> Nearby</span>
+    <div class="chips" data-chips>
+      <%= form_with url: recipes_path, method: :get, local: true, class: "chip-form",
+                    data: { near_me: true }, html: { hidden: true } do %>
+        <%= hidden_field_tag :search, search, id: nil if search %>
+        <%= hidden_field_tag :near, "me", id: nil %>
+        <%= hidden_field_tag :radius, radius, id: nil if radius %>
+        <%= hidden_field_tag :lat, nil, id: nil, data: { near_me_lat: true } %>
+        <%= hidden_field_tag :lng, nil, id: nil, data: { near_me_lng: true } %>
+        <button type="submit" class="chip chip--locate<%= ' is-active' if @location&.me? %>"
+                aria-pressed="<%= @location&.me? ? 'true' : 'false' %>">
+          <%= icon :pin %> <span data-near-me-label>Near me</span>
+        </button>
+      <% end %>
+      <% Geo::AREAS.each do |slug, area| %>
+        <% active = @location&.key == slug %>
+        <%= link_to area[:name], recipes_path(base.merge(near: slug, radius: radius).compact),
+                    class: [ "chip", ("is-active" if active) ], "aria-current": (active ? "true" : nil) %>
+      <% end %>
+    </div>
+  </div>
+
+  <% if @location %>
+    <div class="location-filter__row">
+      <span class="location-filter__label">Within</span>
+      <div class="segmented" role="group" aria-label="Distance">
+        <% Geo::RADII_KM.each do |km| %>
+          <% here = { near: @location.key, radius: km }
+             here.merge!(lat: params[:lat], lng: params[:lng]) if @location.me? %>
+          <%= link_to "#{km} km", recipes_path(base.merge(here)),
+                      class: [ "segmented__item", ("is-active" if km == @location.radius_km) ],
+                      "aria-current": (km == @location.radius_km ? "true" : nil) %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <p class="location-filter__status" role="status" data-near-me-status><% if params[:near] == "me" && !@location %>Couldn't read your location. Allow location access in your browser, or pick an area.<% end %></p>
+</div>

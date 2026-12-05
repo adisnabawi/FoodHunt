@@ -1,0 +1,59 @@
+<% content_for :title, "Best food by #{@level}" %>
+
+<section class="page-head">
+  <div class="container container--narrow">
+    <p class="eyebrow">Rankings</p>
+    <h1 class="page-head__title">Where the good food is</h1>
+    <p class="page-head__lead">
+      <%= @level == "state" ? "States" : "Districts" %> ranked by food score: every like and every check-in at a restaurant there counts one point.
+    </p>
+    <nav class="tabs" aria-label="Rank by">
+      <%= link_to "Districts", rankings_path, class: "tab#{' is-active' if @level == 'district'}", "aria-current": (@level == "district" ? "page" : nil) %>
+      <%= link_to "States", rankings_path(level: "state"), class: "tab#{' is-active' if @level == 'state'}", "aria-current": (@level == "state" ? "page" : nil) %>
+    </nav>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="container container--narrow">
+    <% if @stats.any? %>
+      <ol class="rankings">
+        <% @stats.each_with_index do |stat, i| %>
+          <% filter = @level == "state" ? { state: stat.slug } : { state: stat.state.parameterize, district: stat.slug } %>
+          <li class="rankings__row<%= " rankings__row--#{i + 1}" if i < 3 %>">
+            <span class="rankings__rank"><%= i < 3 ? %w[🥇 🥈 🥉][i] : i + 1 %></span>
+            <div class="rankings__main">
+              <h2 class="rankings__name">
+                <%= link_to stat.name, recipes_path(filter), class: "rankings__link" %>
+                <% if @level == "district" && stat.name != stat.state %><small><%= stat.state %></small><% end %>
+              </h2>
+              <svg class="rankings__bar" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+                <rect class="rankings__track" width="100%" height="100%" rx="3" />
+                <rect class="rankings__fill" width="<%= @top_score.zero? ? 0 : [ (stat.score * 100.0 / @top_score).round(1), 2 ].max %>%" height="100%" rx="3" />
+              </svg>
+              <p class="rankings__stats">
+                <span><%= icon :store %> <%= pluralize(stat.restaurants, "restaurant") %></span>
+                <span><%= icon :heart %> <%= pluralize(stat.likes, "like") %></span>
+                <span><%= icon :check %> <%= pluralize(stat.check_ins, "check-in") %></span>
+              </p>
+              <% if stat.top && stat.top.likes_count + stat.top.check_ins_count > 0 %>
+                <p class="rankings__top">Top pick: <%= link_to stat.top.title, recipe_path(stat.top) %></p>
+              <% end %>
+            </div>
+            <span class="rankings__score">
+              <%= number_with_delimiter(stat.score) %> <small>pts</small>
+              <small class="rankings__avg"><%= stat.per_restaurant %> per place</small>
+            </span>
+          </li>
+        <% end %>
+      </ol>
+    <% else %>
+      <div class="empty">
+        <span class="empty__icon"><%= icon :pin %></span>
+        <h2>No regions yet</h2>
+        <p>Restaurants appear here once they have a map location.</p>
+        <%= link_to "Explore restaurants", recipes_path, class: "btn btn--primary" %>
+      </div>
+    <% end %>
+  </div>
+</section>

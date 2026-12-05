@@ -1,0 +1,74 @@
+<% content_for :title, @user.display_name %>
+<% own = user_signed_in? && current_user == @user %>
+<% earned = @passport.badges.select(&:earned) %>
+
+<section class="profile-hero">
+  <div class="container profile-hero__grid">
+    <div class="profile-card">
+      <%= avatar_for @user, size: :large, css_class: "avatar--xl" %>
+      <div class="profile-card__body">
+        <p class="profile-card__level">Level <%= @passport.level_index + 1 %> · <strong><%= @passport.level[:name] %></strong></p>
+        <h1 class="profile-card__name"><%= @user.display_name %></h1>
+        <p class="profile-card__handle">@<%= @user.username %></p>
+        <% if @user.bio.present? %>
+          <p class="profile-card__bio"><%= @user.bio %></p>
+        <% end %>
+        <ul class="profile-card__facts">
+          <% if @user.location.present? %>
+            <li><%= icon :pin %> <%= @user.location %></li>
+          <% end %>
+          <% if @user.favourite_food.present? %>
+            <li><%= icon :utensils %> Loves <%= @user.favourite_food %></li>
+          <% end %>
+          <% if @user.created_at %>
+            <li><%= icon :calendar %> Hunting since <%= @user.created_at.strftime("%B %Y") %></li>
+          <% end %>
+        </ul>
+        <% if own %>
+          <div class="profile-card__actions">
+            <%= link_to edit_profile_path, class: "btn btn--light btn--sm" do %>
+              <%= icon :edit %> Edit profile
+            <% end %>
+            <%= link_to "Account settings", edit_user_registration_path, class: "profile-card__link" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <dl class="stat-grid">
+      <div class="stat"><dt>Points</dt><dd><%= number_with_delimiter(@passport.points) %></dd></div>
+      <div class="stat stat--fire"><dt>Day streak</dt><dd><%= @passport.streak %> <span aria-hidden="true">🔥</span></dd></div>
+      <div class="stat"><dt>Places discovered</dt><dd><%= @passport.places_count %></dd></div>
+      <div class="stat"><dt>Restaurants listed</dt><dd><%= @recipes.size %></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="container">
+    <h2 class="section__title section__title--sm">Badges
+      <span class="pill"><%= earned.size %>/<%= @passport.badges.size %></span></h2>
+    <% if earned.any? %>
+      <ul class="badges">
+        <% earned.each do |badge| %>
+          <li class="badge">
+            <span class="badge__emoji" aria-hidden="true"><%= badge.emoji %></span>
+            <strong><%= badge.name %></strong>
+            <small><%= badge.description %></small>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="muted"><%= own ? "You haven't" : "#{@user.display_name} hasn't" %> earned any badges yet.</p>
+    <% end %>
+
+    <h2 class="section__title section__title--sm stamps__title">Restaurants listed</h2>
+    <% if @recipes.any? %>
+      <div class="card-grid">
+        <%= render partial: "recipes/card", collection: @recipes, as: :recipe %>
+      </div>
+    <% else %>
+      <p class="muted"><%= own ? "You haven't" : "#{@user.display_name} hasn't" %> listed a restaurant yet.</p>
+    <% end %>
+  </div>
+</section>

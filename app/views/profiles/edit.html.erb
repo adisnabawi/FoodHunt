@@ -1,0 +1,64 @@
+<% content_for :title, "Edit profile" %>
+<section class="page-head page-head--form">
+  <div class="container container--narrow">
+    <p class="eyebrow">Profile</p>
+    <h1 class="page-head__title">Edit your profile</h1>
+    <p class="page-head__lead">This is what other hunters see on your profile and the leaderboard.</p>
+  </div>
+</section>
+<div class="container container--narrow">
+  <%= simple_form_for @user, url: profile_path, method: :patch, html: { multipart: true, class: "panel form-section profile-form" } do |f| %>
+    <%= f.error_notification message: "Please fix the problems below." %>
+
+    <div class="field">
+      <span class="field__label">Profile photo</span>
+      <div class="avatar-field">
+        <label class="dropzone dropzone--avatar" data-dropzone>
+          <% if @user.avatar.attached? && @user.avatar.persisted? %>
+            <%= image_tag @user.avatar.variant(:large), alt: "", class: "dropzone__preview", data: { dropzone_preview: true } %>
+          <% else %>
+            <img alt="" class="dropzone__preview" data-dropzone-preview hidden>
+          <% end %>
+          <span class="dropzone__prompt">
+            <%= icon :image %>
+            <span class="visually-hidden">Choose a photo</span>
+          </span>
+          <%= f.file_field :avatar, accept: User::AVATAR_TYPES.join(","), class: "dropzone__input", data: { dropzone_input: true } %>
+        </label>
+        <div class="avatar-field__text">
+          <strong>Click the circle to choose a photo</strong>
+          <small class="field__hint">JPEG, PNG or WebP · up to 3 MB. A square photo looks best.</small>
+          <% if @user.avatar.attached? && @user.avatar.persisted? %>
+            <label class="field--checkbox">
+              <%= check_box_tag "user[remove_avatar]", "1", false %> <span>Remove current photo</span>
+            </label>
+          <% end %>
+          <% @user.errors.full_messages_for(:avatar).each do |msg| %>
+            <span class="field__error"><%= msg %></span>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <%= f.input :name, label: "Display name", required: false, hint: "Optional. Shown instead of your username.",
+                input_html: { maxlength: 50, autocomplete: "name" } %>
+    <%= f.input :username, hint: "3–30 letters, numbers, dots or underscores. Your profile link uses this.",
+                input_html: { maxlength: 30, autocomplete: "username", pattern: "[A-Za-z0-9_.]{3,30}" } %>
+    <%= f.input :bio, as: :text, required: false, hint: "Up to 280 characters.",
+                input_html: { rows: 3, maxlength: 280 } %>
+    <div class="coords__grid">
+      <%= f.input :location, required: false, placeholder: "e.g. Seri Kembangan", input_html: { maxlength: 60 } %>
+      <%= f.input :favourite_food, label: "Favourite food", required: false, placeholder: "e.g. Nasi lemak",
+                  input_html: { maxlength: 60 } %>
+    </div>
+
+    <div class="form-actions form-actions--inline">
+      <%= f.button :submit, "Save profile", class: "btn btn--primary" %>
+      <%= link_to "Cancel", hunter_path(current_user.username_in_database), class: "btn btn--ghost" %>
+    </div>
+  <% end %>
+
+  <p class="profile-form__account muted">
+    Want to change your email or password? Go to <%= link_to "account settings", edit_user_registration_path %>.
+  </p>
+</div>

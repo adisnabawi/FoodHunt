@@ -1,0 +1,20 @@
+<article class="card">
+  <%= link_to recipe, class: "card__media", tabindex: -1, "aria-hidden": true do %>
+    <% if recipe.image.attached? %>
+      <%= image_tag recipe.image.variant(:thumb), alt: "", loading: "lazy", width: 640, height: 480 %>
+    <% else %>
+      <span class="card__placeholder"><%= icon :utensils %></span>
+    <% end %>
+  <% end %>
+  <div class="card__body">
+    <h3 class="card__title"><%= link_to recipe.title, recipe, class: "card__link" %></h3>
+    <p class="card__desc"><%= recipe.description %></p>
+    <p class="card__meta">
+      <% if recipe.distance_km %>
+        <span class="card__distance"><%= icon :pin %> <%= recipe.distance_km < 1 ? "#{(recipe.distance_km * 1000).round(-1)} m" : "#{recipe.distance_km.round(1)} km" %></span>
+      <% end %>
+      <span><%= icon :user %> <%= recipe.user&.display_name.presence || "anonymous" %></span>
+      <time datetime="<%= recipe.created_at.iso8601 %>"><%= recipe.created_at.strftime("%-d %b %Y") %></time>
+    </p>
+  </div>
+</article>

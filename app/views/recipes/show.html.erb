@@ -1,76 +1,175 @@
-<div class="main_content">
-  <div class="row" id="recipe_top">
-    <div class="col-md-4">
-      <% if @recipe.image.attached? %>
-        <%= image_tag @recipe.image.variant(:medium), class: "recipe_image", alt: @recipe.title %>
-      <% end %>
-    </div>
-    <div class="col-md-8">
-      <div id="recipe_info">
-        <h1><%= @recipe.title %></h1>
-        <p class="description"><%= @recipe.description %></p>
-        <p>Submitted by <%= @recipe.user&.username.presence || "anonymous" %></p>
-      </div>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="col-md-6">
-      <div id="ingredients">
-        <h2>Menu</h2>
-        <ul>
-          <% @recipe.ingredients.each do |ingredient| %>
-            <li><%= ingredient.name %></li>
-          <% end %>
-        </ul>
-      </div>
-    </div>
-    <div class="col-md-6">
-      <div id="directions">
-        <h2>Directions</h2>
-        <ul>
-          <% @recipe.directions.each do |direction| %>
-            <li><%= direction.step %></li>
-          <% end %>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="col-md-12">
-      <%= link_to "Back", recipes_path, class: "btn btn-default" %>
-      <% if user_signed_in? && @recipe.user_id == current_user.id %>
-        <%= link_to "Edit", edit_recipe_path(@recipe), class: "btn btn-default" %>
-        <%= link_to "Delete", recipe_path(@recipe), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-default" %>
-      <% end %>
-    </div>
-  </div>
-</div>
-
-<div class="ibox-title">
-  <%= form_with url: "#", method: :get, id: "map-search", class: "form-inline", local: true do %>
-    <%= search_field_tag :place, nil, id: "map-search-input", class: "form-control", placeholder: "Search a place on the map", autocomplete: "off", "aria-label": "Search a place on the map" %>
-    <button type="submit" class="btn btn-primary">Go</button>
-    <span id="map-search-status" class="text-muted" role="status"></span>
-  <% end %>
-  <div id="map" class="recipe-map"></div>
-</div>
-
+<% content_for :title, @recipe.title %>
+<% content_for :description, @recipe.description.truncate(155) %>
 <% content_for :head do %>
   <link rel="stylesheet" href="/leaflet/leaflet.css">
 <% end %>
 <% content_for :page_scripts do %>
-  <script src="/leaflet/leaflet.js" nonce="<%= content_security_policy_nonce %>"></script>
-  <%= javascript_include_tag "recipe_map", nonce: true %>
+  <script src="/leaflet/leaflet.js" nonce="<%= content_security_policy_nonce %>" defer></script>
+  <%= javascript_include_tag "recipe_map", nonce: true, defer: true %>
 <% end %>
 
-<h3>Comments</h3>
-<% @comments.each do |comment| %>
-  <div class="ibox-title">
-    <strong><%= comment.user_name %></strong>
-    <br>
-    <p><%= comment.body %></p>
+<article class="container restaurant">
+  <%= link_to recipes_path, class: "back-link" do %><%= icon :arrow_left %> All restaurants<% end %>
+
+  <header class="restaurant__hero">
+    <figure class="restaurant__photo">
+      <% if @recipe.image.attached? %>
+        <%= image_tag @recipe.image.variant(:medium), alt: "Photo of #{@recipe.title}", width: 1200, height: 900 %>
+        <% if (credit = @recipe.image.blob.metadata["credit"]).present? %>
+          <figcaption class="restaurant__credit">
+            Photo: <%= @recipe.image.blob.metadata["credit_url"].to_s.start_with?("https://commons.wikimedia.org/") ? link_to(credit, @recipe.image.blob.metadata["credit_url"], rel: "noopener", target: "_blank") : credit %>
+          </figcaption>
+        <% end %>
+      <% else %>
+        <span class="card__placeholder"><%= icon :utensils %></span>
+      <% end %>
+    </figure>
+
+    <div class="restaurant__info">
+      <p class="eyebrow">
+        Restaurant
+        <% if @recipe.state %>
+          · <%= link_to [ @recipe.district, @recipe.state ].compact.uniq.join(", "),
+                        recipes_path({ state: @recipe.state.parameterize, district: @recipe.district&.parameterize }.compact),
+                        class: "eyebrow__link" %>
+        <% end %>
+      </p>
+      <h1 class="restaurant__title"><%= @recipe.title %></h1>
+      <p class="restaurant__lead"><%= @recipe.description %></p>
+
+      <div class="restaurant__meta">
+        <%= avatar_for @recipe.user %>
+        <div>
+          <strong><%= @recipe.user ? link_to(@recipe.user.display_name, hunter_path(@recipe.user.username)) : "anonymous" %></strong>
+          <small>Listed <time datetime="<%= @recipe.created_at.iso8601 %>"><%= @recipe.created_at.strftime("%-d %B %Y") %></time></small>
+        </div>
+      </div>
+
+      <div class="restaurant__actions" id="like">
+        <% if user_signed_in? %>
+          <%= button_to like_recipe_path(@recipe), method: :put, form_class: "inline-form",
+                class: "btn btn--like#{' is-liked' if @liked}", "aria-pressed": @liked do %>
+            <%= icon :heart %> <span><%= @liked ? "Liked" : "Like" %></span>
+            <span class="btn__count"><%= @likes %></span>
+          <% end %>
+        <% else %>
+          <%= link_to new_user_session_path, class: "btn btn--like" do %>
+            <%= icon :heart %> <span>Sign in to like</span> <span class="btn__count"><%= @likes %></span>
+          <% end %>
+        <% end %>
+
+        <% if user_signed_in? && @recipe.user_id == current_user.id %>
+          <%= link_to edit_recipe_path(@recipe), class: "btn btn--ghost" do %><%= icon :edit %> Edit<% end %>
+          <%= button_to recipe_path(@recipe), method: :delete, form_class: "inline-form", class: "btn btn--danger",
+                data: { confirm: "Delete #{@recipe.title}? This can't be undone." } do %>
+            <%= icon :trash %> Delete
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+
+  <section class="checkin" id="check-in" aria-labelledby="checkin-heading">
+    <div class="checkin__copy">
+      <p class="eyebrow">Food Hunt passport</p>
+      <h2 id="checkin-heading" class="checkin__title">Eating here? Check in.</h2>
+      <p>
+        Earn <strong>+<%= CheckIn::POINTS[:check_in] %></strong> per visit, <strong>+<%= CheckIn::POINTS[:new_place] %></strong> for a new discovery
+        <% if @recipe.located? %>and <strong>+<%= CheckIn::POINTS[:verified] %></strong> when your location confirms you're here<% end %>.
+        <%= @hunters_count.zero? ? "Be the first hunter here for a Trailblazer bonus." : "#{pluralize(@hunters_count, 'hunter')} checked in so far." %>
+      </p>
+    </div>
+    <div class="checkin__action">
+      <% if !user_signed_in? %>
+        <%= link_to new_user_session_path, class: "btn btn--light btn--lg" do %><%= icon :pin %> Sign in to check in<% end %>
+      <% elsif @recipe.user_id == current_user.id %>
+        <p class="checkin__note">This is your restaurant, so check-ins are for your guests.</p>
+      <% elsif @checked_in_today %>
+        <p class="checkin__done"><%= icon :check %> Checked in today. See you tomorrow!</p>
+        <%= link_to "View my passport", passport_path, class: "btn btn--light" %>
+      <% else %>
+        <%= form_with url: check_in_recipe_path(@recipe), method: :post, local: true, class: "checkin__form",
+                      data: { check_in: true, located: @recipe.located? } do %>
+          <%= hidden_field_tag :latitude, nil, id: nil, data: { lat: true } %>
+          <%= hidden_field_tag :longitude, nil, id: nil, data: { lng: true } %>
+          <button type="submit" class="btn btn--light btn--lg"><%= icon :pin %> I'm here: check in</button>
+          <% if @recipe.located? %><small>We'll ask for your location once, to verify. It's never stored.</small><% end %>
+        <% end %>
+      <% end %>
+    </div>
+  </section>
+
+  <div class="restaurant__panels">
+    <section class="panel" aria-labelledby="menu-heading">
+      <h2 id="menu-heading" class="panel__title"><%= icon :utensils %> On the menu</h2>
+      <% if @recipe.ingredients.any? %>
+        <ul class="menu-list">
+          <% @recipe.ingredients.each do |item| %>
+            <li><%= item.name %></li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="muted">The menu hasn't been added yet.</p>
+      <% end %>
+    </section>
+
+    <section class="panel" aria-labelledby="directions-heading">
+      <h2 id="directions-heading" class="panel__title"><%= icon :pin %> How to get there</h2>
+      <% if @recipe.directions.any? %>
+        <ol class="steps-list">
+          <% @recipe.directions.each do |direction| %>
+            <li><%= direction.step %></li>
+          <% end %>
+        </ol>
+      <% else %>
+        <p class="muted">No directions yet.</p>
+      <% end %>
+    </section>
   </div>
-<% end %>
-<%= render "comments/form", recipe: @recipe, comment: @comment %>
+
+  <section class="panel panel--map" aria-labelledby="map-heading">
+    <div class="panel__head">
+      <h2 id="map-heading" class="panel__title"><%= icon :pin %> Find it on the map</h2>
+      <%= form_with url: "#", method: :get, id: "map-search", class: "map-search", local: true do %>
+        <label class="visually-hidden" for="map-search-input">Search a place on the map</label>
+        <%= search_field_tag :place, nil, id: "map-search-input", class: "input", placeholder: "Search a place or address",
+                             autocomplete: "off", maxlength: 200 %>
+        <button type="submit" class="btn btn--dark">Go</button>
+      <% end %>
+    </div>
+    <p id="map-search-status" class="map-search__status" role="status"></p>
+    <div id="map" class="map map--restaurant"
+         <% if @recipe.located? %>data-lat="<%= @recipe.latitude %>" data-lng="<%= @recipe.longitude %>" data-name="<%= @recipe.title %>"<% end %>></div>
+  </section>
+
+  <section class="comments" aria-labelledby="comments-heading">
+    <h2 id="comments-heading" class="section__title section__title--sm">
+      <%= icon :message %> Comments <span class="pill"><%= @comments.size %></span>
+    </h2>
+
+    <div class="comments__grid">
+      <div class="comments__list">
+        <% if @comments.any? %>
+          <% @comments.each do |comment| %>
+            <article class="comment">
+              <span class="avatar avatar--soft" aria-hidden="true"><%= initials(comment.user_name) %></span>
+              <div class="comment__body">
+                <header>
+                  <strong><%= comment.user_name %></strong>
+                  <time datetime="<%= comment.created_at&.iso8601 %>"><%= comment.created_at ? "#{time_ago_in_words(comment.created_at)} ago" : "" %></time>
+                </header>
+                <p><%= comment.body %></p>
+              </div>
+            </article>
+          <% end %>
+        <% else %>
+          <div class="empty empty--compact">
+            <p>No comments yet. Been here? Tell others what to order.</p>
+          </div>
+        <% end %>
+      </div>
+
+      <%= render "comments/form", recipe: @recipe, comment: @comment %>
+    </div>
+  </section>
+</article>

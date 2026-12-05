@@ -1,0 +1,11 @@
+<% content_for :title, "List a restaurant" %>
+<section class="page-head page-head--form">
+  <div class="container container--narrow">
+    <%= link_to recipes_path, class: "back-link" do %><%= icon :arrow_left %> All restaurants<% end %>
+    <h1 class="page-head__title">List a restaurant</h1>
+    <p class="page-head__lead">A great photo, a few signature dishes and clear directions are all it takes.</p>
+  </div>
+</section>
+<div class="container container--narrow">
+  <%= render "form", submit_label: "Publish restaurant", cancel_path: recipes_path %>
+</div>

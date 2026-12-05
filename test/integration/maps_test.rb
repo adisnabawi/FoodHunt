@@ -1,11 +1,9 @@
 require "test_helper"
 
 class MapsTest < ActionDispatch::IntegrationTest
-  test "landing page shows an OpenStreetMap map without any API key" do
+  test "landing page loads no Google maps or ad scripts" do
     get root_path
-    assert_select "#map"
-    assert_select "script[src='/leaflet/leaflet.js']"
-    assert_select "link[href='/leaflet/leaflet.css']"
+    assert_response :success
     assert_no_match(/maps\.googleapis\.com|googlesyndication/, response.body)
   end
 

@@ -1,0 +1,51 @@
+<% content_for :title, "Leaderboard" %>
+
+<section class="page-head">
+  <div class="container container--narrow">
+    <p class="eyebrow">Leaderboard</p>
+    <h1 class="page-head__title">Top food hunters</h1>
+    <p class="page-head__lead">Points from check-ins. New discoveries, first visits and verified check-ins earn the most.</p>
+    <nav class="tabs" aria-label="Leaderboard period">
+      <%= link_to "This month", leaderboard_path, class: "tab#{' is-active' if @period == 'month'}", "aria-current": (@period == "month" ? "page" : nil) %>
+      <%= link_to "All time", leaderboard_path(period: "all"), class: "tab#{' is-active' if @period == 'all'}", "aria-current": (@period == "all" ? "page" : nil) %>
+    </nav>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="container container--narrow">
+    <% if @points.any? %>
+      <% if user_signed_in? %>
+        <p class="my-rank">
+          <% if @my_rank %>
+            You're <strong>#<%= @my_rank %></strong> <%= @period == "all" ? "of all time" : "this month" %>. Keep hunting!
+          <% else %>
+            You're not on the board yet. <%= link_to "Find somewhere to eat", recipes_path %> and check in.
+          <% end %>
+        </p>
+      <% end %>
+      <ol class="leaderboard">
+        <% @points.each_with_index do |(user_id, points), i| %>
+          <% user = @users[user_id] %>
+          <% next unless user %>
+          <li class="leaderboard__row<%= " leaderboard__row--#{i + 1}" if i < 3 %><%= ' is-me' if user_signed_in? && user.id == current_user.id %>">
+            <span class="leaderboard__rank"><%= i < 3 ? %w[🥇 🥈 🥉][i] : i + 1 %></span>
+            <%= avatar_for user, css_class: "avatar--soft" %>
+            <span class="leaderboard__name">
+              <strong><%= link_to user.display_name, hunter_path(user.username), class: "leaderboard__link" %></strong>
+              <small><%= pluralize(@places[user_id].to_i, "place") %> · <%= Passport.level_for(@lifetime_points[user_id].to_i)[:name] %></small>
+            </span>
+            <span class="leaderboard__points"><%= number_with_delimiter(points) %> <small>pts</small></span>
+          </li>
+        <% end %>
+      </ol>
+    <% else %>
+      <div class="empty">
+        <span class="empty__icon"><%= icon :sparkles %></span>
+        <h2>No check-ins <%= @period == "all" ? "yet" : "this month" %></h2>
+        <p>The top spot is wide open. Check in at a restaurant to claim it.</p>
+        <%= link_to "Explore restaurants", recipes_path, class: "btn btn--primary" %>
+      </div>
+    <% end %>
+  </div>
+</section>

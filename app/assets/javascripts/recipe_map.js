@@ -1,6 +1,4 @@
-// OpenStreetMap place search on the restaurant page (Leaflet + Nominatim).
-// Free, no API key. Nominatim's usage policy allows at most one search per
-// second and no search-as-you-type, so we only search when the form is submitted.
+// Nominatim's usage policy: max one search per second, no search-as-you-type.
 (function () {
   function init() {
     var mapElement = document.getElementById("map");
@@ -13,7 +11,22 @@
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
 
+    var pin = L.divIcon({
+      className: "map-pin",
+      html: '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>',
+      iconSize: [44, 44],
+      iconAnchor: [22, 44],
+      popupAnchor: [0, -40]
+    });
     var marker = null;
+    var lat = parseFloat(mapElement.dataset.lat);
+    var lng = parseFloat(mapElement.dataset.lng);
+    if (!isNaN(lat) && !isNaN(lng)) {
+      map.setView([lat, lng], 17);
+      var label = document.createElement("strong");
+      label.textContent = mapElement.dataset.name || "";
+      L.marker([lat, lng], { icon: pin }).addTo(map).bindPopup(label);
+    }
     var input = document.getElementById("map-search-input");
     var button = form.querySelector("button");
     var status = document.getElementById("map-search-status");
@@ -29,7 +42,10 @@
 
       var url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=" + encodeURIComponent(query);
       fetch(url, { headers: { "Accept-Language": document.documentElement.lang || "en" } })
-        .then(function (response) { return response.json(); })
+        .then(function (response) {
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          return response.json();
+        })
         .then(function (results) {
           if (!results.length) {
             status.textContent = "No place found for “" + query + "”.";
@@ -44,8 +60,7 @@
             map.setView(latLng, 17);
           }
 
-          // Build the popup with text nodes so place names can't inject HTML.
-          var content = document.createElement("div");
+                var content = document.createElement("div");
           var name = document.createElement("strong");
           name.textContent = place.name || query;
           content.appendChild(name);
@@ -53,7 +68,7 @@
           content.appendChild(document.createTextNode(place.display_name));
 
           if (marker) marker.remove();
-          marker = L.marker(latLng).addTo(map).bindPopup(content).openPopup();
+          marker = L.marker(latLng, { icon: pin }).addTo(map).bindPopup(content).openPopup();
           status.textContent = "";
         })
         .catch(function () {

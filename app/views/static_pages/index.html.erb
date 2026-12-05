@@ -1,159 +1,151 @@
-<!DOCTYPE html>
-<html lang="en">
+<% content_for :body_class, "page-home" %>
 
-<head>
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow"><%= icon :sparkles %> Fresh openings, every week</p>
+      <h1 class="hero__title">Find your next <em>favourite</em> table.</h1>
+      <p class="hero__lead">
+        Food Hunt is where new restaurants, warungs and cafés introduce themselves: what's on the menu, and exactly how to find them.
+      </p>
 
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Find a new place to eat and socialize.">
-    <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
+      <%= form_with url: recipes_path, method: :get, class: "hero-search", role: "search", local: true do %>
+        <label class="visually-hidden" for="hero-search">Search restaurants</label>
+        <%= icon :search, css_class: "hero-search__icon" %>
+        <%= search_field_tag :search, nil, id: "hero-search", class: "hero-search__input",
+                             placeholder: "Try “nasi lemak” or “ramen”", autocomplete: "off", maxlength: 100 %>
+        <button class="btn btn--primary" type="submit">Search</button>
+      <% end %>
 
-    <title>Food-Hunt</title>
+      <dl class="hero__stats">
+        <div><dt>Restaurants listed</dt><dd><%= number_with_delimiter(@restaurant_count) %></dd></div>
+        <div><dt>Cost to list</dt><dd>RM0</dd></div>
+        <div><dt>Ads</dt><dd>None</dd></div>
+      </dl>
+    </div>
 
-    <!-- Bootstrap Core CSS -->
-    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <div class="hero__art" aria-hidden="true">
+      <div class="hero__plate">
+        <img src="/img/hero.jpg" alt="" width="900" height="900" fetchpriority="high">
+      </div>
+      <div class="float-card float-card--top">
+        <span class="float-card__dot"></span>
+        <div><strong>Just opened</strong><small>Seri Kembangan</small></div>
+      </div>
+      <div class="float-card float-card--bottom">
+        <%= icon :heart %>
+        <div><strong>Loved by locals</strong><small>Real people, real plates</small></div>
+      </div>
+      <svg class="hero__squiggle" viewBox="0 0 200 40" fill="none"><path d="M2 20c20-18 40 18 60 0s40 18 60 0 40 18 60 0" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+</section>
 
-    <!-- Custom CSS -->
-    <link href="/css/grayscale.css" rel="stylesheet">
-    <link href="/leaflet/leaflet.css" rel="stylesheet">
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <% 2.times do %>
+      <% %w[Nasi\ lemak Roti\ canai Char\ kuey\ teow Satay Laksa Dim\ sum Ramen Banana\ leaf Tacos Mee\ goreng Teh\ tarik Pizza Cendol Sushi].each do |dish| %>
+        <span><%= dish %></span>
+      <% end %>
+    <% end %>
+  </div>
+</div>
 
-    <!-- Custom Fonts -->
-    <link href="/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+<section class="section" aria-labelledby="latest-heading">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">New on Food Hunt</p>
+        <h2 id="latest-heading" class="section__title">Fresh on the map</h2>
+      </div>
+      <%= link_to recipes_path, class: "link-arrow" do %>See all restaurants <%= icon :arrow_right %><% end %>
+    </div>
 
-</head>
+    <% if @latest.any? %>
+      <div class="card-grid">
+        <%= render partial: "recipes/card", collection: @latest, as: :recipe %>
+      </div>
+    <% else %>
+      <div class="empty">
+        <span class="empty__icon"><%= icon :store %></span>
+        <h3>No restaurants yet</h3>
+        <p>Be the first to put your place on the map.</p>
+        <%= link_to "List a restaurant", new_recipe_path, class: "btn btn--primary" %>
+      </div>
+    <% end %>
+  </div>
+</section>
 
-<body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top">
+<section class="section section--tinted" aria-labelledby="how-heading">
+  <div class="container">
+    <div class="section__head section__head--center">
+      <p class="eyebrow">For restaurant owners</p>
+      <h2 id="how-heading" class="section__title">Listed in three steps. Free, always.</h2>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <span class="step__num">01</span>
+        <h3>Create an account</h3>
+        <p>One username, one password. No subscriptions, no hidden fees.</p>
+      </li>
+      <li class="step">
+        <span class="step__num">02</span>
+        <h3>Share your menu</h3>
+        <p>Add a photo, your signature dishes and simple directions to your door.</p>
+      </li>
+      <li class="step">
+        <span class="step__num">03</span>
+        <h3>Get discovered</h3>
+        <p>Hungry locals search, like and leave comments. You just keep cooking.</p>
+      </li>
+    </ol>
+  </div>
+</section>
 
-    <!-- Navigation -->
-    <nav class="navbar navbar-custom navbar-fixed-top" role="navigation">
-        <div class="container">
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-main-collapse">
-                    <i class="fa fa-bars"></i>
-                </button>
-                <a class="navbar-brand page-scroll" href="/restaurant">
-                    <i class="fa fa-cutlery"></i>  <span class="light">Food-</span>Hunt
-                </a>
-            </div>
+<section class="section game" aria-labelledby="game-heading">
+  <div class="container game__grid">
+    <div>
+      <p class="eyebrow eyebrow--light">For food hunters</p>
+      <h2 id="game-heading" class="section__title">Hunt. Check in. <em>Level up.</em></h2>
+      <p class="game__lead">
+        Every warung, mamak and café you visit is a stamp in your Food Passport. Collect points, keep your streak alive,
+        unlock badges and climb the monthly leaderboard.
+      </p>
+      <div class="game__cta">
+        <%= link_to user_signed_in? ? passport_path : new_user_registration_path, class: "btn btn--primary btn--lg" do %>
+          <%= user_signed_in? ? "Open my passport" : "Start hunting" %> <%= icon :arrow_right %>
+        <% end %>
+        <%= link_to "See the leaderboard", leaderboard_path, class: "btn btn--outline-light btn--lg" %>
+      </div>
+    </div>
+    <ul class="badge-wall" aria-label="Badges you can earn">
+      <% [["🍽️", "First Bite"], ["🍛", "Warung Warrior"], ["🫓", "Mamak Master"], ["🔥", "On Fire"], ["🚩", "Trailblazer"], ["🦉", "Night Owl"]].each_with_index do |(emoji, name), i| %>
+        <li class="badge-tile badge-tile--<%= i %>"><span class="badge-tile__emoji" aria-hidden="true"><%= emoji %></span><%= name %></li>
+      <% end %>
+    </ul>
+  </div>
+</section>
 
-            <!-- Collect the nav links, forms, and other content for toggling -->
-            <div class="collapse navbar-collapse navbar-right navbar-main-collapse">
-                <ul class="nav navbar-nav">
-                    <!-- Hidden li included to remove active class from about link when scrolled up past about section -->
-                    <li class="hidden">
-                        <a href="#page-top"></a>
-                    </li>
-                    <li>
-                        <a class="page-scroll" href="#about">About</a>
-                    </li>
-                    <li>
-                        <a class="page-scroll" href="#download">Sign Up</a>
-                    </li>
-                    <li>
-                        <a class="page-scroll" href="#contact">Contact</a>
-                    </li>
-                    <li>
-                        <a class="page-scroll" href="/restaurant">View Restaurant</a>
-                    </li>
-                </ul>
-            </div>
-            <!-- /.navbar-collapse -->
-        </div>
-        <!-- /.container -->
-    </nav>
+<section class="section" aria-labelledby="contact-heading">
+  <div class="container contact">
+    <div class="contact__copy">
+      <p class="eyebrow">Say hello</p>
+      <h2 id="contact-heading" class="section__title">Get in touch.</h2>
+      <p>Feedback, ideas, or a restaurant we should know about? We'd love to hear from you.</p>
+      <div class="contact-links">
+        <a class="btn btn--ghost" href="mailto:adisazizan@gmail.com"><%= icon :mail %> adisazizan@gmail.com</a>
+        <a class="btn btn--ghost" href="https://github.com/adisnabawi" rel="noopener noreferrer" target="_blank"><%= icon :github %> GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Intro Header -->
-    <header class="intro">
-        <div class="intro-body">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-8 col-md-offset-2">
-                        <h1 class="brand-heading">Food-Hunt</h1>
-                        <p class="intro-text">Find a new place to eat and socialize<br>Created by Food Hunter.</p>
-                        <a href="#about" class="btn btn-circle page-scroll">
-                            <i class="fa fa-angle-double-down animated"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- About Section -->
-    <section id="about" class="container content-section text-center">
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2">
-                <h2>About Food-Hunt</h2>
-                <p>A Food-Hunt is a platform for a new restaurant to advertise their newly open places. You can view the restaurant <a href="/restaurant">here</a>. Its not just for a fancy restaurant. Its for everyone to help start up your business. We will help you to advertise your restaurant. There are no extra money required but just a detailed of your places is enough and the menu that you offer.
-                <p>We will include all the details for you and people can look fo your places. Its easy as a pie. You don't have to worry about anything. Leave advertising to us.</p>
-                <p>Come and register with us</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Download Section -->
-    <section id="download" class="content-section text-center">
-        <div class="download-section">
-            <div class="container">
-                <div class="col-lg-8 col-lg-offset-2">
-                    <h2>Sign Up now</h2>
-                    <p>If you a restaurant owner just sign up</p>
-                    <a href="<%= new_user_registration_path %>" class="btn btn-default btn-lg">Sign up now</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="container content-section text-center">
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2">
-                <h2>Contact Us</h2>
-                <p>Feel free to email us to provide some feedback, give us suggestions for or to just say hello!</p>
-                <p><a href="mailto:adisazizan@gmail.com">adisazizan@gmail.com</a>
-                </p>
-                <ul class="list-inline banner-social-buttons">
-                    <li>
-                        <a href="https://twitter.com/rainuia" class="btn btn-default btn-lg"><i class="fa fa-twitter fa-fw"></i> <span class="network-name">Twitter</span></a>
-                    </li>
-                    <li>
-                        <a href="https://github.com/adisnabawi" class="btn btn-default btn-lg"><i class="fa fa-github fa-fw"></i> <span class="network-name">Github</span></a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Map Section -->
-    <div id="map"></div>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container text-center">
-            <p>Copyright &copy; Food-Hunt <%= Date.current.year %></p>
-        </div>
-    </footer>
-
-    <!-- jQuery -->
-    <script src="/js/jquery.min.js" nonce="<%= content_security_policy_nonce %>"></script>
-
-    <!-- Bootstrap Core JavaScript -->
-    <script src="/js/bootstrap.min.js" nonce="<%= content_security_policy_nonce %>"></script>
-
-    <!-- Plugin JavaScript -->
-    <script src="/js/jquery.easing.min.js" nonce="<%= content_security_policy_nonce %>"></script>
-
-    <!-- OpenStreetMap via Leaflet (free, no API key) -->
-    <script src="/leaflet/leaflet.js" nonce="<%= content_security_policy_nonce %>"></script>
-
-    <!-- Custom Theme JavaScript -->
-    <script src="/js/grayscale.js" nonce="<%= content_security_policy_nonce %>"></script>
-
-
-</body>
-
-</html>
+<section class="cta">
+  <div class="container cta__inner">
+    <h2>Opening something new?</h2>
+    <p>Put it in front of hungry neighbours today. It takes about two minutes.</p>
+    <%= link_to user_signed_in? ? new_recipe_path : new_user_registration_path, class: "btn btn--light btn--lg" do %>
+      List your restaurant <%= icon :arrow_right %>
+    <% end %>
+  </div>
+</section>

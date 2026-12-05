@@ -16,7 +16,7 @@ class ContentSecurityPolicyTest < ActionDispatch::IntegrationTest
     assert_no_match(/'unsafe-inline'|'unsafe-eval'|https:/, script_src)
     assert_match(/frame-src 'none'/, csp)
     assert_match(/object-src 'none'/, csp)
-    assert_match(/frame-ancestors 'self'/, csp)
+    assert_match(/frame-ancestors 'none'/, csp)
     assert_match(/base-uri 'self'/, csp)
   end
 
@@ -30,6 +30,20 @@ class ContentSecurityPolicyTest < ActionDispatch::IntegrationTest
       scripts.each do |script|
         assert_equal nonce, script["nonce"], "script without nonce: #{script.to_html.truncate(120)}"
       end
+    end
+  end
+
+  test "styles come only from our own stylesheets" do
+    get root_path
+    style_src = response.headers["Content-Security-Policy"][/style-src [^;]*/]
+    assert_equal "style-src 'self'", style_src.strip
+  end
+
+  PAGES.each do |name, path|
+    test "the #{name} has no inline styles" do
+      get instance_exec(&path)
+      assert_select "[style]", 0
+      assert_select "style", 0
     end
   end
 

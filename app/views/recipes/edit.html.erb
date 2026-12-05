@@ -1,0 +1,10 @@
+<% content_for :title, "Edit #{@recipe.title}" %>
+<section class="page-head page-head--form">
+  <div class="container container--narrow">
+    <%= link_to recipe_path(@recipe), class: "back-link" do %><%= icon :arrow_left %> Back to <%= @recipe.title %><% end %>
+    <h1 class="page-head__title">Edit restaurant</h1>
+  </div>
+</section>
+<div class="container container--narrow">
+  <%= render "form", submit_label: "Save changes", cancel_path: recipe_path(@recipe) %>
+</div>

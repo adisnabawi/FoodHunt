@@ -1,0 +1,88 @@
+<% content_for :title, "My Food Passport" %>
+<% done, span = @passport.level_progress %>
+
+<section class="passport-hero">
+  <div class="container passport-hero__grid">
+    <div class="passport-card">
+      <div class="passport-card__top">
+        <%= avatar_for current_user, size: :large, css_class: "avatar--lg" %>
+        <div>
+          <p class="passport-card__label">Food Passport</p>
+          <h1 class="passport-card__name"><%= current_user.display_name %></h1>
+          <p class="passport-card__level">Level <%= @passport.level_index + 1 %> · <strong><%= @passport.level[:name] %></strong></p>
+        </div>
+      </div>
+      <div class="passport-card__progress">
+        <div class="passport-card__progress-label">
+          <span><%= number_with_delimiter(@passport.points) %> pts</span>
+          <span>
+            <% if @passport.next_level %>
+              <%= @passport.next_level[:min] - @passport.points %> to <%= @passport.next_level[:name] %>
+            <% else %>
+              Max level reached
+            <% end %>
+          </span>
+        </div>
+        <progress class="progress" value="<%= done %>" max="<%= span %>" aria-label="Progress to next level"></progress>
+      </div>
+      <p class="passport-card__settings">
+        <%= link_to "View profile", hunter_path(current_user.username) %> ·
+        <%= link_to "Edit profile", edit_profile_path %> ·
+        <%= link_to "Account settings", edit_user_registration_path %>
+      </p>
+    </div>
+
+    <dl class="stat-grid">
+      <div class="stat"><dt>Points</dt><dd><%= number_with_delimiter(@passport.points) %></dd></div>
+      <div class="stat stat--fire"><dt>Day streak</dt><dd><%= @passport.streak %> <span aria-hidden="true">🔥</span></dd></div>
+      <div class="stat"><dt>Places discovered</dt><dd><%= @passport.places_count %></dd></div>
+      <div class="stat"><dt>Check-ins</dt><dd><%= @passport.check_ins_count %></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title section__title--sm">Badges
+        <span class="pill"><%= @passport.badges.count(&:earned) %>/<%= @passport.badges.size %></span></h2>
+    </div>
+    <ul class="badges">
+      <% @passport.badges.each do |badge| %>
+        <li class="badge<%= ' is-locked' unless badge.earned %>">
+          <span class="badge__emoji" aria-hidden="true"><%= badge.emoji %></span>
+          <strong><%= badge.name %></strong>
+          <small><%= badge.description %></small>
+          <span class="visually-hidden"><%= badge.earned ? "Earned" : "Locked" %></span>
+        </li>
+      <% end %>
+    </ul>
+
+    <h2 class="section__title section__title--sm stamps__title">Recent stamps</h2>
+    <% visits = @passport.recent_visits %>
+    <% if visits.any? %>
+      <ol class="stamps">
+        <% visits.each_with_index do |visit, i| %>
+          <li class="stamp stamp--<%= i % 4 %>">
+            <%= link_to recipe_path(visit.recipe), class: "stamp__link" do %>
+              <span class="stamp__date"><%= visit.visited_on.strftime("%d %b") %></span>
+              <strong class="stamp__name"><%= visit.recipe.title %></strong>
+              <span class="stamp__points">+<%= visit.points %></span>
+              <span class="stamp__flags">
+                <% if visit.verified %><span title="Location verified">📍</span><% end %>
+                <% if visit.trailblazer %><span title="First hunter here">🚩</span><% end %>
+              </span>
+            <% end %>
+          </li>
+        <% end %>
+      </ol>
+    <% else %>
+      <div class="empty">
+        <span class="empty__icon"><%= icon :pin %></span>
+        <h3>Your passport is empty</h3>
+        <p>Visit a restaurant, open its page and tap “I'm here” to collect your first stamp.</p>
+        <%= link_to "Find a place nearby", recipes_path, class: "btn btn--primary" %>
+      </div>
+    <% end %>
+  </div>
+</section>

@@ -1,8 +1,7 @@
-<div class="form-inline clearfix">
-  <div class="nested-fields">
-  	<p>
-    <%= f.input :step, input_html: { class: 'form-input form-control' } , label: false %>
-    </p>
-    <%= link_to_remove_association "Remove", f, class: "btn btn-default form-button" %>
-  </div>
+<div class="nested-fields nested-row">
+  <%= f.input :step, as: :string, label: false, placeholder: "e.g. Turn left after the mosque",
+              wrapper_html: { class: "nested-row__field" }, input_html: { "aria-label": "Direction step", maxlength: 500 } %>
+  <%= link_to_remove_association f, class: "icon-btn", title: "Remove step", role: "button", "aria-label": "Remove step" do %>
+    <%= icon :close %>
+  <% end %>
 </div>

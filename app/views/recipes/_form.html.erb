@@ -1,0 +1,87 @@
+<%= simple_form_for @recipe, html: { multipart: true, class: "recipe-form" } do |f| %>
+  <% if @recipe.errors.any? %>
+    <div class="form-errors" role="alert">
+      <strong><%= pluralize(@recipe.errors.count, "thing") %> to fix before saving:</strong>
+      <ul>
+        <% @recipe.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <fieldset class="panel form-section">
+    <legend class="form-section__title"><span>1</span> The basics</legend>
+    <%= f.input :title, label: "Restaurant name", placeholder: "e.g. Warung Pak Abu", input_html: { maxlength: 120 } %>
+    <%= f.input :description, as: :text, label: "Short description",
+                hint: "What makes it special? Cuisine, vibe, opening hours.",
+                input_html: { rows: 4, maxlength: 2000 } %>
+
+    <div class="field">
+      <span class="field__label">Cover photo</span>
+      <label class="dropzone" data-dropzone>
+        <% if @recipe.image.attached? && @recipe.image.persisted? %>
+          <%= image_tag @recipe.image.variant(:thumb), alt: "", class: "dropzone__preview", data: { dropzone_preview: true } %>
+        <% else %>
+          <img alt="" class="dropzone__preview" data-dropzone-preview hidden>
+        <% end %>
+        <span class="dropzone__prompt">
+          <%= icon :image %>
+          <strong>Choose a photo</strong>
+          <small>JPEG, PNG, WebP or GIF · up to 5 MB</small>
+        </span>
+        <%= f.file_field :image, accept: Recipe::IMAGE_TYPES.join(","), class: "dropzone__input", data: { dropzone_input: true } %>
+      </label>
+    </div>
+  </fieldset>
+
+  <fieldset class="panel form-section">
+    <legend class="form-section__title"><span>2</span> On the menu</legend>
+    <p class="form-section__hint">List your signature dishes and drinks.</p>
+    <div class="nested" id="ingredients">
+      <%= f.simple_fields_for :ingredients do |item| %>
+        <%= render "ingredient_fields", f: item %>
+      <% end %>
+      <div class="nested__links">
+        <%= link_to_add_association f, :ingredients, class: "btn btn--ghost btn--sm", role: "button" do %>
+          <%= icon :plus %> Add a dish
+        <% end %>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="panel form-section">
+    <legend class="form-section__title"><span>3</span> How to get there</legend>
+    <p class="form-section__hint">Landmarks help: “Opposite the Petronas, look for the yellow sign.”</p>
+    <div class="nested" id="directions">
+      <%= f.simple_fields_for :directions do |direction| %>
+        <%= render "direction_fields", f: direction %>
+      <% end %>
+      <div class="nested__links">
+        <%= link_to_add_association f, :directions, class: "btn btn--ghost btn--sm", role: "button" do %>
+          <%= icon :plus %> Add a step
+        <% end %>
+      </div>
+    </div>
+
+    <div class="coords" data-coords>
+      <p class="field__label">Map location <span class="muted">(optional)</span></p>
+      <p class="field__hint">Pins your restaurant on the map and lets visitors make location-verified check-ins. At the restaurant? Use your current location. Otherwise, right-click the spot in any map app to copy its coordinates.</p>
+      <div class="coords__locate">
+        <button type="button" class="btn btn--ghost btn--sm" data-coords-locate hidden>
+          <%= icon :pin %> Use my current location
+        </button>
+        <span class="field__hint" role="status" data-coords-status></span>
+      </div>
+      <div class="coords__grid">
+        <%= f.input :latitude, required: false, placeholder: "3.0175", input_html: { step: "any", min: -90, max: 90, inputmode: "decimal" } %>
+        <%= f.input :longitude, required: false, placeholder: "101.7046", input_html: { step: "any", min: -180, max: 180, inputmode: "decimal" } %>
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="form-actions">
+    <%= link_to "Cancel", cancel_path, class: "btn btn--ghost" %>
+    <%= f.button :submit, submit_label, class: "btn btn--primary" %>
+  </div>
+<% end %>

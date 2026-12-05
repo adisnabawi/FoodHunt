@@ -1,19 +1,22 @@
+# Credentials come from .env (see .env.example). DATABASE_URL, if set, wins.
 default: &default
-  adapter: sqlite3
-  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-  timeout: 5000
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+  host: <%= ENV.fetch("DB_HOST", "localhost") %>
+  port: <%= ENV.fetch("DB_PORT", 5432) %>
+  username: <%= ENV["DB_USERNAME"] %>
+  password: <%= ENV["DB_PASSWORD"] %>
+  sslmode: <%= ENV.fetch("DB_SSLMODE", "prefer") %>
 
 development:
   <<: *default
-  database: storage/development.sqlite3
+  database: <%= ENV.fetch("DB_NAME", "foodhunt_development") %>
 
 test:
   <<: *default
-  database: storage/test.sqlite3
+  database: <%= ENV.fetch("DB_TEST_NAME") { "#{ENV.fetch('DB_NAME', 'foodhunt')}_test" } %>
 
-# Production uses PostgreSQL via the DATABASE_URL environment variable.
 production:
-  adapter: postgresql
-  encoding: unicode
-  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-  url: <%= ENV["DATABASE_URL"] %>
+  <<: *default
+  database: <%= ENV.fetch("DB_NAME", "foodhunt_production") %>

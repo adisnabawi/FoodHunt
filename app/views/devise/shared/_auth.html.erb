@@ -1,0 +1,16 @@
+<section class="auth">
+  <div class="auth__art" aria-hidden="true">
+    <div class="auth__art-inner">
+      <span class="brand__mark brand__mark--lg"><%= icon :utensils %></span>
+      <p class="auth__quote">“The best meals are the ones you didn't know about yesterday.”</p>
+      <div class="auth__chips">
+        <span>Nasi lemak</span><span>Dim sum</span><span>Banana leaf</span><span>Ramen</span><span>Satay</span>
+      </div>
+    </div>
+  </div>
+  <div class="auth__card">
+    <h1 class="auth__title"><%= title %></h1>
+    <% if local_assigns[:lead] %><p class="auth__lead"><%= lead %></p><% end %>
+    <%= yield %>
+  </div>
+</section>

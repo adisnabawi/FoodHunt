@@ -10,7 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_05_180619) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_000004) do
+  # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_catalog.plpgsql"
+
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -73,6 +76,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_180619) do
     t.string "image_content_type"
     t.integer "image_file_size"
     t.datetime "image_updated_at", precision: nil
+    t.decimal "latitude", precision: 9, scale: 6
+    t.decimal "longitude", precision: 9, scale: 6
+    t.string "state"
+    t.string "district"
+    t.index ["state", "district"], name: "index_recipes_on_state_and_district"
   end
 
   create_table "users", force: :cascade do |t|
@@ -89,8 +97,30 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_180619) do
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
     t.string "username"
+    t.integer "failed_attempts", default: 0, null: false
+    t.datetime "locked_at"
+    t.string "name"
+    t.text "bio"
+    t.string "location"
+    t.string "favourite_food"
+    t.index "lower((username)::text)", name: "index_users_on_lower_username", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+  end
+
+  create_table "visits", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "recipe_id", null: false
+    t.integer "points", default: 0, null: false
+    t.boolean "verified", default: false, null: false
+    t.boolean "trailblazer", default: false, null: false
+    t.date "visited_on", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_visits_on_created_at"
+    t.index ["recipe_id"], name: "index_visits_on_recipe_id"
+    t.index ["user_id", "recipe_id", "visited_on"], name: "index_visits_on_user_id_and_recipe_id_and_visited_on", unique: true
+    t.index ["user_id"], name: "index_visits_on_user_id"
   end
 
   create_table "votes", force: :cascade do |t|
@@ -109,4 +139,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_180619) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "visits", "recipes"
+  add_foreign_key "visits", "users"
 end

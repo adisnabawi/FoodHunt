@@ -1,0 +1,7 @@
+<div class="nested-fields nested-row">
+  <%= f.input :name, label: false, placeholder: "Dish name", wrapper_html: { class: "nested-row__field" },
+              input_html: { "aria-label": "Dish name", maxlength: 255 } %>
+  <%= link_to_remove_association f, class: "icon-btn", title: "Remove dish", role: "button", "aria-label": "Remove dish" do %>
+    <%= icon :close %>
+  <% end %>
+</div>

@@ -1,77 +1,117 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Food Hunt</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= page_title %></title>
+  <meta name="description" content="<%= content_for?(:description) ? yield(:description) : "Food Hunt helps you discover newly opened restaurants and hidden local gems." %>">
+  <meta name="theme-color" content="#fbf6ee">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="icon" href="/icon.png" type="image/png">
-  <%= stylesheet_link_tag "scaffolds" %>
-  <link rel="stylesheet" href="/css/bootstrap.min.css">
-  <link rel="stylesheet" href="/font-awesome/css/font-awesome.min.css">
   <%= stylesheet_link_tag "application" %>
   <%= yield :head %>
 </head>
-<body>
-  <nav class="navbar navbar-default navbar-fixed-top" style="background-color: #000;">
-    <div class="container">
-      <div class="navbar-header">
-        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-          <span class="sr-only">Toggle navigation</span>
-          <span class="icon-bar"></span>
-          <span class="icon-bar"></span>
-          <span class="icon-bar"></span>
-        </button>
-        <a class="navbar-brand" href="/"><i class="fa fa-cutlery"></i> <span class="light">Food-</span>Hunt</a>
-      </div>
-      <div id="navbar" class="navbar-collapse collapse">
-        <ul class="nav navbar-nav navbar-right">
-          <li>
-            <%= form_with url: recipes_path, method: :get, class: "navbar-form", id: "search-form" do %>
-              <%= text_field_tag :search, params[:search], class: "span2", placeholder: "Search Restaurant" %>
-              <button class="btnwhite" type="submit" aria-label="Search"><i class="fa fa-search"></i></button>
-            <% end %>
-          </li>
-          <li style="padding-top: 5px;"><a href="/">Home</a></li>
-          <% if user_signed_in? %>
-            <li style="padding-top: 5px;"><%= link_to "New Restaurant", new_recipe_path %></li>
-            <li style="padding-top: 5px;">
-              <%= link_to destroy_user_session_path, method: :delete do %><i class="fa fa-sign-out"></i> Sign Out<% end %>
-            </li>
-          <% else %>
-            <li style="padding-top: 5px;">
-              <%= link_to new_user_session_path do %><i class="fa fa-sign-in"></i> Sign In<% end %>
-            </li>
-          <% end %>
-        </ul>
-      </div>
-    </div>
-  </nav>
-  <br><br><br><br>
-  <div class="container">
-    <% flash.each do |_name, msg| %>
-      <%= content_tag :div, msg, class: "alert" %>
-    <% end %>
-    <%= yield %>
-  </div>
+<body class="<%= yield :body_class %>">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <footer class="footer-distributed">
-    <div class="footer-right">
-      <p style="color:#fff;">About Developer</p>
-      <a href="https://www.facebook.com/adis.nabawi" rel="noopener"><i class="fa fa-facebook"></i></a>
-      <a href="https://twitter.com/rainuia" rel="noopener"><i class="fa fa-twitter"></i></a>
-      <a href="https://www.linkedin.com/in/adisazizan" rel="noopener"><i class="fa fa-linkedin"></i></a>
+  <header class="site-header" data-site-header>
+    <div class="container site-header__inner">
+      <a class="brand" href="<%= root_path %>" aria-label="Food Hunt home">
+        <span class="brand__mark"><%= icon :utensils %></span>
+        <span class="brand__word">Food<em>Hunt</em></span>
+      </a>
+
+      <%= form_with url: recipes_path, method: :get, class: "site-search", role: "search", local: true do %>
+        <label class="visually-hidden" for="site-search">Search restaurants</label>
+        <%= icon :search, css_class: "site-search__icon" %>
+        <%= search_field_tag :search, params[:search], id: "site-search", class: "site-search__input",
+                             placeholder: "Search restaurants, dishes…", autocomplete: "off", maxlength: 100 %>
+      <% end %>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <%= icon :menu, css_class: "nav-toggle__open" %>
+        <%= icon :close, css_class: "nav-toggle__close" %>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main" data-site-nav>
+        <%= nav_link "Explore", recipes_path %>
+        <%= nav_link "Rankings", rankings_path %>
+        <%= nav_link "Leaderboard", leaderboard_path %>
+        <% if user_signed_in? %>
+          <%= link_to passport_path, class: "nav-link nav-link--points#{' is-active' if current_page?(passport_path)}" do %>
+            Passport <span class="points-pill"><%= number_with_delimiter(current_user.visits.sum(:points)) %> pts</span>
+          <% end %>
+          <%= link_to hunter_path(current_user.username), class: "nav-link nav-link--profile#{' is-active' if current_page?(hunter_path(current_user.username))}",
+                      title: "My profile" do %>
+            <%= avatar_for current_user, css_class: "avatar--xs" %><span class="nav-link__label">Profile</span>
+          <% end %>
+          <%= button_to destroy_user_session_path, method: :delete, class: "nav-link nav-link--button", form_class: "inline-form" do %>
+            Sign out
+          <% end %>
+          <%= link_to new_recipe_path, class: "btn btn--primary btn--sm" do %>
+            <%= icon :plus %> List a restaurant
+          <% end %>
+        <% else %>
+          <%= nav_link "Sign in", new_user_session_path %>
+          <%= link_to "Get started", new_user_registration_path, class: "btn btn--primary btn--sm" %>
+        <% end %>
+      </nav>
     </div>
-    <div class="footer-left">
-      <p class="footer-links"><a href="/">Food-Hunt</a></p>
-      <p>food-hunt.com &copy; <%= Date.current.year %></p>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <% if flash.any? %>
+      <div class="toasts" aria-live="polite">
+        <% flash.each do |type, message| %>
+          <% next unless message.is_a?(String) %>
+          <div class="toast toast--<%= type %>" role="<%= flash_role(type) %>" data-toast>
+            <span class="toast__icon"><%= icon(flash_role(type) == "alert" ? :close : :check) %></span>
+            <p><%= message %></p>
+            <button type="button" class="toast__close" data-toast-close aria-label="Dismiss"><%= icon :close %></button>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <%= yield %>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="brand brand--light" href="<%= root_path %>">
+          <span class="brand__mark"><%= icon :utensils %></span>
+          <span class="brand__word">Food<em>Hunt</em></span>
+        </a>
+        <p>New tables, honest menus, and the directions to get there. Free for every restaurant owner.</p>
+      </div>
+      <nav class="site-footer__links" aria-label="Footer">
+        <h2 class="site-footer__heading">Discover</h2>
+        <%= link_to "All restaurants", recipes_path %>
+        <%= link_to "List your restaurant", user_signed_in? ? new_recipe_path : new_user_registration_path %>
+        <%= link_to "Sign in", new_user_session_path unless user_signed_in? %>
+      </nav>
+      <div class="site-footer__links">
+        <h2 class="site-footer__heading">The developer</h2>
+        <div class="social">
+          <a href="https://github.com/adisnabawi" rel="noopener noreferrer" target="_blank" aria-label="GitHub"><%= icon :github %></a>
+          <a href="https://twitter.com/rainuia" rel="noopener noreferrer" target="_blank" aria-label="X (Twitter)"><%= icon :twitter %></a>
+          <a href="https://www.linkedin.com/in/adisazizan" rel="noopener noreferrer" target="_blank" aria-label="LinkedIn"><%= icon :linkedin %></a>
+          <a href="https://www.facebook.com/adis.nabawi" rel="noopener noreferrer" target="_blank" aria-label="Facebook"><%= icon :facebook %></a>
+        </div>
+      </div>
+    </div>
+    <div class="container site-footer__base">
+      <p>&copy; <%= Date.current.year %> Food Hunt</p>
+      <p>Map data &copy; <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer" target="_blank">OpenStreetMap</a> contributors</p>
     </div>
   </footer>
 
-  <script src="/js/jquery.min.js" nonce="<%= content_security_policy_nonce %>"></script>
-  <script src="/js/bootstrap.min.js" nonce="<%= content_security_policy_nonce %>"></script>
-  <%= javascript_include_tag "rails-ujs", "cocoon", nonce: true %>
+  <%= javascript_include_tag "rails-ujs", "application", nonce: true, defer: true %>
   <%= yield :page_scripts %>
 </body>
 </html>

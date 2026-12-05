@@ -1,17 +1,12 @@
-<%= form_with model: [ recipe, comment ] do |f| %>
-  <br>
-  <div class="container">
-    <div class="form-group">
-      <%= f.label :user_name, "Alias" %><br>
-      <%= f.text_field :user_name, placeholder: "Your username here", maxlength: 50, required: true %>
-    </div>
-    <div class="input-field col s6">
-      <%= f.label :body %><br>
-      <%= f.text_area :body, placeholder: "Place your comment here", maxlength: 2000, required: true %>
-    </div>
-    <br>
-    <div class="actions">
-      <%= f.submit class: "submitbtn" %>
-    </div>
+<%= form_with model: [ recipe, comment ], class: "panel comment-form" do |f| %>
+  <h3 class="panel__title">Leave a comment</h3>
+  <div class="field">
+    <%= f.label :user_name, "Your name", class: "field__label" %>
+    <%= f.text_field :user_name, class: "input", placeholder: "e.g. hungry_hafiz", maxlength: 50, required: true, autocomplete: "nickname" %>
   </div>
+  <div class="field">
+    <%= f.label :body, "Comment", class: "field__label" %>
+    <%= f.text_area :body, class: "input input--textarea", rows: 4, placeholder: "What did you order? Would you go back?", maxlength: 2000, required: true %>
+  </div>
+  <%= f.submit "Post comment", class: "btn btn--primary btn--block" %>
 <% end %>

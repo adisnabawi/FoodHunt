@@ -10,19 +10,21 @@ class RecipesTest < ActionDispatch::IntegrationTest
   test "landing page renders" do
     get root_path
     assert_response :success
-    assert_select "h1.brand-heading", "Food-Hunt"
+    assert_select "h1.hero__title", /favourite/
+    assert_select ".card .card__title", /nasi lemak/i
   end
 
   test "lists and searches restaurants" do
     get recipes_path
     assert_response :success
-    assert_select ".recipe h2", /nasi lemak/i
+    assert_select ".card .card__title", /nasi lemak/i
 
-    get recipes_path(search: "lemak")
-    assert_select ".recipe", 1
+    get recipes_path(search: "LEMAK")
+    assert_select ".card", 1
 
     get recipes_path(search: "no-such-place")
-    assert_select ".recipe", 0
+    assert_select ".card", 0
+    assert_select ".empty"
   end
 
   test "shows a restaurant with its menu and comments" do
@@ -91,18 +93,40 @@ class RecipesTest < ActionDispatch::IntegrationTest
   test "edit and delete buttons only show for the owner" do
     sign_in @other
     get recipe_path(@recipe)
-    assert_select "a", text: "Edit", count: 0
+    assert_select "a[href=?]", edit_recipe_path(@recipe), count: 0
+    assert_select "form[action=?] input[name=_method][value=delete]", recipe_path(@recipe), count: 0
 
     sign_in @owner
     get recipe_path(@recipe)
-    assert_select "a", text: "Edit", count: 1
+    assert_select "a[href=?]", edit_recipe_path(@recipe), count: 1
+    assert_select "form[action=?] input[name=_method][value=delete]", recipe_path(@recipe), count: 1
   end
 
   test "signed-in user can like a restaurant" do
     sign_in @other
     put like_recipe_path(@recipe)
-    assert_redirected_to recipe_path(@recipe)
+    assert_redirected_to recipe_path(@recipe, anchor: "like")
     assert_equal 1, @recipe.get_upvotes.size
+
+    put like_recipe_path(@recipe)
+    assert_equal 0, @recipe.reload.get_upvotes.size, "a second click removes the like"
+  end
+
+  test "guests cannot like" do
+    put like_recipe_path(@recipe)
+    assert_redirected_to new_user_session_path
+    assert_equal 0, @recipe.get_upvotes.size
+  end
+
+  test "an SVG upload is rejected" do
+    sign_in @owner
+    svg = Rack::Test::UploadedFile.new(StringIO.new(%(<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>)),
+                                       "image/svg+xml", original_filename: "evil.svg")
+    assert_no_difference "Recipe.count" do
+      post recipes_path, params: { recipe: { title: "Evil", description: "x", image: svg } }
+    end
+    assert_response :unprocessable_entity
+    assert_match "must be a JPEG, PNG, WebP or GIF", response.body
   end
 
   test "creating a restaurant emails the owner" do

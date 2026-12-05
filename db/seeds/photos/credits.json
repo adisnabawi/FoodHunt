@@ -1,0 +1,562 @@
+{
+  "ais-kacang": {
+    "dish": "Ais kacang",
+    "file": "Ais_kacang.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ais_kacang.jpg",
+    "author": "Andrew Bogott",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "arabic-tea": {
+    "dish": "Arabic tea",
+    "file": "Arabic_tea.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Arabic_tea.jpg",
+    "author": "wallla3a",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "asam-pedas": {
+    "dish": "Asam pedas",
+    "file": "ASAM_PEDAS_IKAN_PARI.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:ASAM_PEDAS_IKAN_PARI.jpg",
+    "author": "Elly Suhailee",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "ayam-goreng-berempah": {
+    "dish": "Ayam goreng berempah",
+    "file": "Ayam_goreng_in_Jakarta.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Ayam_goreng_in_Jakarta.JPG",
+    "author": "Midori",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "ayam-penyet": {
+    "dish": "Ayam penyet",
+    "file": "Ayam_penyet.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Ayam_penyet.JPG",
+    "author": "D.W. Fisher-Freberg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "bak-kut-teh": {
+    "dish": "Bak kut teh",
+    "file": "Song_Fa_Bak_Kut_Teh,_New_Bridge_Rd,_Singapore_(2023)_06.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Song_Fa_Bak_Kut_Teh,_New_Bridge_Rd,_Singapore_(2023)_06.jpg",
+    "author": "Chainwit.",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "banh-mi": {
+    "dish": "Banh mi",
+    "file": "Bánh_mì_thịt_nướng.png",
+    "source": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_m%C3%AC_th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng.png",
+    "author": "nsaum75",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "basil-chicken-rice": {
+    "dish": "Basil chicken rice",
+    "file": "Basil_fried_crispy_pork_with_rice_-_Chiang_Mai_-_2017-07-11_(002).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Basil_fried_crispy_pork_with_rice_-_Chiang_Mai_-_2017-07-11_(002).jpg",
+    "author": "Iudexvivorum",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "bbq-chicken-pizza": {
+    "dish": "BBQ chicken pizza",
+    "file": "Pizza-3007395.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pizza-3007395.jpg",
+    "author": "igorovsyannykov",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "beef-burger": {
+    "dish": "Beef burger",
+    "file": "RedDot_Burger.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:RedDot_Burger.jpg",
+    "author": "Hongreddotbrewhouse",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "beef-noodle-soup": {
+    "dish": "Beef noodle soup",
+    "file": "Lanzhou_La_Mian.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lanzhou_La_Mian.jpg",
+    "author": "MDRX",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "beef-pho": {
+    "dish": "Beef pho",
+    "file": "Bowl_of_Meatball_pho.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bowl_of_Meatball_pho.jpg",
+    "author": "SerraKnightz",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "bibimbap": {
+    "dish": "Bibimbap",
+    "file": "Dolsot-bibimbap.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dolsot-bibimbap.jpg",
+    "author": "Sous Chef",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "braised-pork-rice": {
+    "dish": "Braised pork rice",
+    "file": "Lurou_fan(Taiwanese_cuisine).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lurou_fan(Taiwanese_cuisine).jpg",
+    "author": "Jzest",
+    "license": "CC BY-SA 2.5",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.5"
+  },
+  "brown-sugar-boba": {
+    "dish": "Brown sugar boba",
+    "file": "Bubble_Tea.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Bubble_Tea.png",
+    "author": "Howief",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "bun-cha": {
+    "dish": "Bun cha",
+    "file": "Bún_chả_Vietnamese_food.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:B%C3%BAn_ch%E1%BA%A3_Vietnamese_food.jpg",
+    "author": "stuart_spivack",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "caesar-salad": {
+    "dish": "Caesar salad",
+    "file": "Caesar_salad_(2).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Caesar_salad_(2).jpg",
+    "author": "Geoff Peters from Vancouver, BC, Canada",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "char-kuey-teow": {
+    "dish": "Char kuey teow",
+    "file": "Char_kway_teow.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Char_kway_teow.jpg",
+    "author": "Elizetang",
+    "license": "Public domain",
+    "license_url": null
+  },
+  "chicken-briyani": {
+    "dish": "Chicken briyani",
+    "file": "\"Hyderabadi_Dum_Biryani\".jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%22Hyderabadi_Dum_Biryani%22.jpg",
+    "author": "Mahi Tatavarty",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "chicken-chop": {
+    "dish": "Chicken chop",
+    "file": "Chicken_Chops_and_Chips_Red_Tea_House.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_Chops_and_Chips_Red_Tea_House.jpg",
+    "author": "Alpha",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "chicken-katsu-don": {
+    "dish": "Chicken katsu don",
+    "file": "Katsudon_001.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Katsudon_001.jpg",
+    "author": "Ocdp",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "chicken-shawarma": {
+    "dish": "Chicken shawarma",
+    "file": "Shawarma_2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Shawarma_2.jpg",
+    "author": "Vis M",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "chilli-crab": {
+    "dish": "Chilli crab",
+    "file": "Chilli_crab-02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chilli_crab-02.jpg",
+    "author": "megawatts86",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "claypot-chicken-rice": {
+    "dish": "Claypot chicken rice",
+    "file": "Claypot_Chicken_Rice,_Singapore.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Claypot_Chicken_Rice,_Singapore.JPG",
+    "author": "Banej",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "falafel-plate": {
+    "dish": "Falafel plate",
+    "file": "Falafels_2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Falafels_2.jpg",
+    "author": "Popo le Chien",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "fish-and-chips": {
+    "dish": "Fish and chips",
+    "file": "Fish_and_chips_blackpool.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fish_and_chips_blackpool.jpg",
+    "author": "Matthias Meckel",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "fresh-spring-rolls": {
+    "dish": "Fresh spring rolls",
+    "file": "Homemade_spring_rolls_(7010969349).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Homemade_spring_rolls_(7010969349).jpg",
+    "author": "pelican from Tokyo, Japan",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "garlic-bread": {
+    "dish": "Garlic bread",
+    "file": "Garlicbread.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Garlicbread.jpg",
+    "author": "Popo le Chien",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "green-curry": {
+    "dish": "Green curry",
+    "file": "Thai_green_chicken_curry_and_roti.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Thai_green_chicken_curry_and_roti.jpg",
+    "author": "Takeaway",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "gyoza": {
+    "dish": "Gyoza",
+    "file": "台灣南投草屯水餃Nantou,_Taiwan_Caotun_dumplings.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E7%81%A3%E5%8D%97%E6%8A%95%E8%8D%89%E5%B1%AF%E6%B0%B4%E9%A4%83Nantou,_Taiwan_Caotun_dumplings.jpg",
+    "author": "Yeepunchmen",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "hainanese-chicken-rice": {
+    "dish": "Hainanese chicken rice",
+    "file": "Hainanese_Chicken_Rice.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hainanese_Chicken_Rice.jpg",
+    "author": "Terence",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5"
+  },
+  "har-gow": {
+    "dish": "Har gow",
+    "file": "Steamed_prawn_dumplings.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Steamed_prawn_dumplings.jpg",
+    "author": "Maksym Kozlenko",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "hummus": {
+    "dish": "Hummus",
+    "file": "Lebanese_style_hummus.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lebanese_style_hummus.jpg",
+    "author": "Beyrouthhh at English Wikipedia",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "iced-latte": {
+    "dish": "Iced latte",
+    "file": "Caffe_Latte_at_Pulse_Cafe.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Caffe_Latte_at_Pulse_Cafe.jpg",
+    "author": "B adger1",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "ikan-bakar": {
+    "dish": "Ikan bakar",
+    "file": "Gurame_bakar_kecap_2.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Gurame_bakar_kecap_2.JPG",
+    "author": "Gunawan Kartapranata",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "korean-fried-chicken": {
+    "dish": "Korean fried chicken",
+    "file": "Iksan_City_48_Korean_Style_Fried_chicken.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Iksan_City_48_Korean_Style_Fried_chicken.jpg",
+    "author": "KOREA.NET",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "kuey-teow-soup": {
+    "dish": "Kuey teow soup",
+    "file": "HofanUpClose.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:HofanUpClose.jpg",
+    "author": "Eileen216",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "kunafa": {
+    "dish": "Kunafa",
+    "file": "Künefe.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:K%C3%BCnefe.jpg",
+    "author": "elif ayse",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "lala-soup": {
+    "dish": "Lala soup",
+    "file": "Clam_soup.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Clam_soup.JPG",
+    "author": "Jdcgumpal",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "mango-bingsu": {
+    "dish": "Mango bingsu",
+    "file": "Patbingsu.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Patbingsu.jpg",
+    "author": "국립국어원",
+    "license": "CC BY-SA 2.0 kr",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en"
+  },
+  "mango-lassi": {
+    "dish": "Mango lassi",
+    "file": "Salt_lassi.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Salt_lassi.jpg",
+    "author": "Raksanand",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "mango-sticky-rice": {
+    "dish": "Mango sticky rice",
+    "file": "Mango_sticy_rice_(3859549574).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mango_sticy_rice_(3859549574).jpg",
+    "author": "Dennis Wong from Hong Kong, Hong Kong",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "margherita": {
+    "dish": "Margherita",
+    "file": "Neapolitan_pizza_at_Trappica_(48701940197).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Neapolitan_pizza_at_Trappica_(48701940197).jpg",
+    "author": "Bex Walton from London, England",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "masala-dosa": {
+    "dish": "Masala dosa",
+    "file": "Masala_Dosa_2023.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Masala_Dosa_2023.jpg",
+    "author": "Yakshitha",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "mee-hailam": {
+    "dish": "Mee hailam",
+    "file": "Newton_HokkienMee.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Newton_HokkienMee.JPG",
+    "author": "Jpatokal",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "mee-rebus": {
+    "dish": "Mee rebus",
+    "file": "Mee_Rebus_by_Banej,_Singapore_October_2017.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mee_Rebus_by_Banej,_Singapore_October_2017.jpg",
+    "author": "Banej",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "milo-ais": {
+    "dish": "Milo ais",
+    "file": "Australian_milo.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Australian_milo.jpg",
+    "author": "Monkeyblue",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "murtabak": {
+    "dish": "Murtabak",
+    "file": "Murtabak.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Murtabak.jpg",
+    "author": "Mojackjutaily",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "mutton-curry": {
+    "dish": "Mutton curry",
+    "file": "Bengali_Mutton_Curry.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Bengali_Mutton_Curry.JPG",
+    "author": "Kajori.p",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "nasi-goreng-kampung": {
+    "dish": "Nasi goreng kampung",
+    "file": "Nasi_Goreng_Kampung_(11967588375).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nasi_Goreng_Kampung_(11967588375).jpg",
+    "author": "shankar s. from Dubai, united arab emirates",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "nasi-kandar": {
+    "dish": "Nasi kandar",
+    "file": "A_plate_of_Nasi_Kandar.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:A_plate_of_Nasi_Kandar.jpg",
+    "author": "Kutubkhanah",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "nasi-kerabu": {
+    "dish": "Nasi kerabu",
+    "file": "Nasi_kerabu.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nasi_kerabu.jpg",
+    "author": "amrufm from Shah Alam, Malaysia",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "nasi-lemak": {
+    "dish": "Nasi lemak",
+    "file": "Nasi_Lemak_dengan_Chili_Nasi_Lemak_dan_Sotong_Pedas,_di_Penang_Summer_Restaurant.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nasi_Lemak_dengan_Chili_Nasi_Lemak_dan_Sotong_Pedas,_di_Penang_Summer_Restaurant.jpg",
+    "author": "Meandkancil2020",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "pad-thai": {
+    "dish": "Pad thai",
+    "file": "Phat_Thai_kung_Chang_Khien_street_stall.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Phat_Thai_kung_Chang_Khien_street_stall.jpg",
+    "author": "Takeaway",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "pandan-cake": {
+    "dish": "Pandan cake",
+    "file": "Sifon_pandan.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Sifon_pandan.JPG",
+    "author": "Midori",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "paneer-butter-masala": {
+    "dish": "Paneer butter masala",
+    "file": "Paneer_Makhani_Veggie.jpeg",
+    "source": "https://commons.wikimedia.org/wiki/File:Paneer_Makhani_Veggie.jpeg",
+    "author": "Charvi Kakwani",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "pepperoni": {
+    "dish": "Pepperoni",
+    "file": "Pepperoni_Pizza_(29204589095).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pepperoni_Pizza_(29204589095).jpg",
+    "author": "Jonathan Cutrer from San Angelo, United States",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "roti-bakar": {
+    "dish": "Roti bakar",
+    "file": "Kaya_toast_on_a_plate.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kaya_toast_on_a_plate.jpg",
+    "author": "Pinklily08",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "salmon-sushi-set": {
+    "dish": "Salmon sushi set",
+    "file": "Sushi_platter.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sushi_platter.jpg",
+    "author": "chidorian from Japan",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "samgyeopsal-set": {
+    "dish": "Samgyeopsal set",
+    "file": "Samgyeopsal-gui.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Samgyeopsal-gui.jpg",
+    "author": "jinsoo jang",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "siu-mai": {
+    "dish": "Siu mai",
+    "file": "Yellow_dim_sum_in_steamer_basket.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Yellow_dim_sum_in_steamer_basket.jpg",
+    "author": "Mshuang2",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "spaghetti-aglio-olio": {
+    "dish": "Spaghetti aglio olio",
+    "file": "Aglio_e_olio.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Aglio_e_olio.jpg",
+    "author": "Jbarta",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "takoyaki": {
+    "dish": "Takoyaki",
+    "file": "ソースとポン酢のたこ焼き.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E3%82%BD%E3%83%BC%E3%82%B9%E3%81%A8%E3%83%9D%E3%83%B3%E9%85%A2%E3%81%AE%E3%81%9F%E3%81%93%E7%84%BC%E3%81%8D.jpg",
+    "author": "加茂川の民",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "teh-tarik": {
+    "dish": "Teh tarik",
+    "file": "Teh_Tarik_at_the_Iskandar_Curry_House_at_One_Riverside_(DSCF0286).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Teh_Tarik_at_the_Iskandar_Curry_House_at_One_Riverside_(DSCF0286).jpg",
+    "author": "Yu Chu Chin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "thai-iced-tea": {
+    "dish": "Thai iced tea",
+    "file": "Cha_yen.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Cha_yen.JPG",
+    "author": "Takeaway",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "thosai": {
+    "dish": "Thosai",
+    "file": "Dosa_at_Sri_Ganesha_Restauran,_Bangkok_(44570742744).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dosa_at_Sri_Ganesha_Restauran,_Bangkok_(44570742744).jpg",
+    "author": "Vee Satayamas from Bangkok, Thailand",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "tom-yam-goong": {
+    "dish": "Tom yam goong",
+    "file": "Tom_yam_kung_maenam.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tom_yam_kung_maenam.jpg",
+    "author": "Takeaway",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "tonkotsu-ramen": {
+    "dish": "Tonkotsu ramen",
+    "file": "Tonkotsu_ramen.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Tonkotsu_ramen.JPG",
+    "author": "Schellack",
+    "license": "Public domain",
+    "license_url": null
+  },
+  "tteokbokki": {
+    "dish": "Tteokbokki",
+    "file": "Tteokbokki.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Tteokbokki.JPG",
+    "author": "Popo le Chien",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "vietnamese-coffee": {
+    "dish": "Vietnamese coffee",
+    "file": "Viet-coffee.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Viet-coffee.jpg",
+    "author": "Mike Verdone",
+    "license": "Public domain",
+    "license_url": null
+  }
+}
