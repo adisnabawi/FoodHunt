@@ -1,68 +1,71 @@
 class RecipesController < ApplicationController
-	before_action :find_recipe, only: [:show, :edit, :update, :destroy]
-	before_action :authenticate_user!, except: [:index, :show]
+  before_action :find_recipe, only: [ :show, :edit, :update, :destroy ]
+  before_action :authenticate_user!, except: [ :index, :show ]
+  before_action :require_owner!, only: [ :edit, :update, :destroy ]
 
-	def index
-		
-		## perform a paginated query:
-		if params[:search]
-	    @recipe = Recipe.search(params[:search]).paginate(:page => params[:page], :per_page => 9).order("created_at DESC")
-	 
-	    else
-		@recipe = Recipe.paginate(:page => params[:page], :per_page => 9).order('created_at DESC')
-		end
-		##@recipe = Recipe.all.order('created_at DESC')
-	end
+  def index
+    recipes = params[:search].present? ? Recipe.search(params[:search]) : Recipe.all
+    @recipe = recipes.with_attached_image
+                     .order(created_at: :desc)
+                     .paginate(page: params[:page], per_page: 9)
+  end
 
-	def show
-	end
-	
-	def upvote
-  @recipe = Recipe.find(params[:id])
-  @recipe.upvote_by current_user
-  redirect_to recipe_path
-	end
+  def show
+    @comments = @recipe.comments.order(:created_at)
+    @comment = Comment.new
+  end
 
-	def new
-		@recipe = current_user.recipes.build
-	end
+  def upvote
+    @recipe = Recipe.find(params[:id])
+    @recipe.upvote_by current_user
+    redirect_to recipe_path(@recipe)
+  end
 
-	def create
-		@recipe = current_user.recipes.build(recipe_params)
-		if @recipe.save
-			PostMailer.post_created(current_user).deliver
-			redirect_to @recipe, notice: "Successfully created new restaurant"
-		else
-			render 'new'
-		end
-	end
+  def new
+    @recipe = current_user.recipes.build
+  end
 
-	def edit
-	end
+  def create
+    @recipe = current_user.recipes.build(recipe_params)
+    if @recipe.save
+      PostMailer.post_created(current_user).deliver_later
+      redirect_to @recipe, notice: "Successfully created new restaurant"
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
 
-	def update
-		if @recipe.update(recipe_params)
-			redirect_to @recipe
-		else
-			render 'edit'
-		end
-	end
+  def edit
+  end
 
-	def destroy
-		@recipe.destroy
-		redirect_to root_path, notice: "Successfully deleted restaurant"
-	end
+  def update
+    if @recipe.update(recipe_params)
+      redirect_to @recipe
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
 
-	private
+  def destroy
+    @recipe.destroy
+    redirect_to root_path, notice: "Successfully deleted restaurant"
+  end
 
-	def recipe_params
-		params.require(:recipe).permit(:title, :description, :image, ingredients_attributes: [:id, :name, :_destroy], directions_attributes: [:id, :step, :_destroy])
-		
-	end
+  private
 
-	def find_recipe
-		@recipe = Recipe.find(params[:id])
-		@comments = @recipe.comments.all
-		@comment = @recipe.comments.build
-	end
+  def recipe_params
+    params.require(:recipe).permit(:title, :description, :image,
+                                   ingredients_attributes: [ :id, :name, :_destroy ],
+                                   directions_attributes: [ :id, :step, :_destroy ])
+  end
+
+  def require_owner!
+    return if @recipe.user_id == current_user.id
+
+    redirect_to recipe_path(@recipe), alert: "You can only change restaurants you created."
+  end
+
+  def find_recipe
+    @recipe = Recipe.find(params[:id])
+  end
 end

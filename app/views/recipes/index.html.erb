@@ -1,5 +1,3 @@
-
-
 <% @recipe.each_slice(3) do |recipes| %>
   <div class="row">
     <% recipes.each do |recipe| %>
@@ -7,7 +5,7 @@
         <div class="recipe">
           <div class="image_wrapper">
             <%= link_to recipe do %>
-              <%= image_tag recipe.image.url(:medium) %>
+              <%= image_tag recipe.image.variant(:medium), alt: recipe.title if recipe.image.attached? %>
             <% end %>
           </div>
           <h2>
@@ -26,15 +24,5 @@
   </div>
  
 <% end %>
-<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-<!-- ads -->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-1425261198762029"
-     data-ad-slot="7850277592"
-     data-ad-format="auto"></ins>
-<script>
-(adsbygoogle = window.adsbygoogle || []).push({});
-</script>
 
 <%= will_paginate @recipe %>

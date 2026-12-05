@@ -1,0 +1,1 @@
+nasi_lemak_image: <%= ActiveStorage::FixtureSet.blob filename: "food.png", service_name: "test" %>

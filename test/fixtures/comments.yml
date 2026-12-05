@@ -1,11 +1,4 @@
-# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
-one:
-  user_name: MyString
-  body: MyText
-  recipe_id: 1
-
-two:
-  user_name: MyString
-  body: MyText
-  recipe_id: 1
+tasty:
+  user_name: hungry
+  body: Very tasty!
+  recipe: nasi_lemak
