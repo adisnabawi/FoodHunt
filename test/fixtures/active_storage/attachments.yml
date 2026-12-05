@@ -1,0 +1,4 @@
+nasi_lemak_image:
+  name: image
+  record: nasi_lemak (Recipe)
+  blob: nasi_lemak_image

@@ -1,9 +1,3 @@
-# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
-one:
-  name: MyString
-  recipe_id: 
-
-two:
-  name: MyString
-  recipe_id: 
+sambal:
+  name: Sambal
+  recipe: nasi_lemak

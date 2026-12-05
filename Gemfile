@@ -1,34 +1,36 @@
-source 'https://rubygems.org'
+source "https://rubygems.org"
 
-gem 'rails', '4.1.5'
-gem 'sass-rails', '~> 4.0.3'
-gem 'uglifier', '>= 1.3.0'
-gem 'coffee-rails', '~> 4.0.0'
-gem 'jquery-rails'
-gem 'turbolinks'
-gem 'jbuilder', '~> 2.0'
-gem 'haml', '~> 4.0.5'
-gem 'simple_form', '~> 3.0.2'
-gem 'paperclip', '~> 4.2.0'
+gem "rails", "~> 8.1.4"
+gem "propshaft"
+gem "puma", ">= 5.0"
+gem "bootsnap", require: false
+gem "tzinfo-data", platforms: %i[ windows jruby ]
 
-gem 'google-api-client'
-gem 'mandrill_mailer'
-gem 'will_paginate', '~> 3.0.5'
-gem 'acts_as_votable'
-gem 'geocoder'
-gem 'bootstrap-sass', '~> 3.2.0.2'
-gem 'cocoon', '~> 1.2.6'
-gem 'devise', '~> 3.3.0'
-gem 'aws-sdk', '~> 1.20.0'
-gem 'sdoc', '~> 0.4.0',          group: :doc
-gem 'spring',        group: :development
+# Images (replaces Paperclip) — Active Storage variants need libvips
+gem "image_processing", ">= 2.0.1"
+gem "ruby-vips", "~> 2.3"
+
+# App gems
+gem "devise", "~> 5.0"
+gem "simple_form", "~> 5.3"
+gem "haml-rails"
+gem "cocoon"
+gem "will_paginate", "~> 4.0"
+gem "acts_as_votable"
 
 group :development, :test do
-     gem 'sqlite3'
+  gem "sqlite3", ">= 2.1"
+  gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
+  gem "bundler-audit", require: false
+  gem "brakeman", require: false
+  gem "rubocop-rails-omakase", require: false
+end
+
+group :development do
+  gem "web-console"
 end
 
 group :production do
-     gem 'pg'
-     gem 'rails_12factor'
-     gem 'nokogiri'
+  gem "pg"
+  gem "aws-sdk-s3", require: false
 end

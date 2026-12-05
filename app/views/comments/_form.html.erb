@@ -1,29 +1,17 @@
-<%= form_for(@comment) do |f| %>
-  <% if @comment.errors.any? %>
-    <div id="error_explanation">
-      <h2><%= pluralize(@comment.errors.count, "error") %> prohibited this comment from being saved:</h2>
-
-      <ul>
-      <% @comment.errors.full_messages.each do |message| %>
-        <li><%= message %></li>
-      <% end %>
-      </ul>
+<%= form_with model: [ recipe, comment ] do |f| %>
+  <br>
+  <div class="container">
+    <div class="form-group">
+      <%= f.label :user_name, "Alias" %><br>
+      <%= f.text_field :user_name, placeholder: "Your username here", maxlength: 50, required: true %>
     </div>
-  <% end %>
-  <br>
-<div class="container">
-  <div  class="form-group">
-    <%= f.label :Alias%><br>
-    <%= f.text_field :user_name, placeholder: "Your username here"%>
+    <div class="input-field col s6">
+      <%= f.label :body %><br>
+      <%= f.text_area :body, placeholder: "Place your comment here", maxlength: 2000, required: true %>
+    </div>
+    <br>
+    <div class="actions">
+      <%= f.submit class: "submitbtn" %>
+    </div>
   </div>
-  <div class="input-field col s6">
-    <%= f.label :body %><br>
-    <%= f.text_area :body, placeholder: "Place your comment here"%>
-  </div>
-  <br>
-  <%= f.hidden_field :recipe_id %>
-  <div class="actions">
-    <%= f.submit :class => 'submitbtn' %>
-  </div>
-</div>
 <% end %>
