@@ -102,6 +102,175 @@ SEED_REFRESH_PHOTOS=1 bin/rails db:seed    # re-pick dish photos for seeded rest
 - **Demo users:** they sign in with `<username>@example.com` (for example `aisyah_eats@example.com`) and `SEED_USER_PASSWORD`. If that variable is blank, a random password is printed once.
 - **Production:** seeding refuses to run unless `SEED_ALLOW_PRODUCTION=1`.
 
+## Deploying to Ubuntu (production)
+
+This sets up one Ubuntu 24.04 server running everything: Puma (the Rails app) on `127.0.0.1:3000`, nginx in front of it with HTTPS from Let's Encrypt, PostgreSQL, and systemd to keep the app running. Replace `food-hunt.com` with your domain and point its DNS A record at the server first.
+
+### 1. Server packages and a user for the app
+
+Run as root (or with `sudo`):
+
+```sh
+apt update && apt upgrade -y
+apt install -y git curl build-essential libssl-dev libyaml-dev zlib1g-dev libffi-dev \
+  libreadline-dev libgmp-dev libpq-dev libvips-dev postgresql nginx certbot python3-certbot-nginx
+
+adduser --disabled-password --gecos "" deploy
+mkdir -p /var/www/foodhunt && chown deploy:deploy /var/www/foodhunt
+
+ufw allow OpenSSH && ufw allow "Nginx Full" && ufw enable   # keeps port 3000 closed to the internet
+```
+
+### 2. Database
+
+```sh
+sudo -u postgres createuser --pwprompt foodhunt          # choose a strong password
+sudo -u postgres createdb -O foodhunt foodhunt_production
+```
+
+### 3. Ruby and the code
+
+Switch to the app user (`sudo -iu deploy`) for this step and the next:
+
+```sh
+curl https://mise.run | sh
+echo 'eval "$(~/.local/bin/mise activate bash)"' >> ~/.bashrc && source ~/.bashrc
+mise settings add idiomatic_version_file_enable_tools ruby
+
+git clone https://github.com/adisnabawi/FoodHunt.git /var/www/foodhunt   # private repo: add a deploy key and use the git@ URL
+cd /var/www/foodhunt
+mise install            # builds the Ruby from .ruby-version (takes a few minutes)
+mise use -g ruby@$(sed 's/^ruby-//' .ruby-version)   # so systemd finds the same Ruby
+
+bundle config set --local deployment true
+bundle config set --local without "development test"
+bundle install
+```
+
+### 4. `.env`
+
+```sh
+cp .env.example .env && chmod 600 .env
+bin/rails secret        # copy the output into SECRET_KEY_BASE
+```
+
+Edit `.env` (`nano .env`) and set at least:
+
+```sh
+RAILS_ENV=production
+SECRET_KEY_BASE=<output of bin/rails secret>   # or RAILS_MASTER_KEY=<contents of config/master.key>
+DB_HOST=localhost
+DB_NAME=foodhunt_production
+DB_USERNAME=foodhunt
+DB_PASSWORD=<the password from step 2>
+ACTIVE_STORAGE_SERVICE=local                   # or amazon, with the S3_* values filled in
+APP_HOST=food-hunt.com
+APP_HOSTS=food-hunt.com,www.food-hunt.com
+```
+
+Then build the assets and create the tables:
+
+```sh
+export RAILS_ENV=production
+bin/rails assets:precompile
+bin/rails db:prepare
+```
+
+With `ACTIVE_STORAGE_SERVICE=local`, photos are saved in `/var/www/foodhunt/storage/`. Include that folder in your backups.
+
+### 5. Run the app with systemd
+
+As root, create `/etc/systemd/system/foodhunt.service`:
+
+```ini
+[Unit]
+Description=FoodHunt (Puma)
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=deploy
+WorkingDirectory=/var/www/foodhunt
+Environment=RAILS_ENV=production
+ExecStart=/home/deploy/.local/bin/mise exec -- bundle exec puma -C config/puma.rb
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```sh
+systemctl daemon-reload
+systemctl enable --now foodhunt
+journalctl -u foodhunt -f      # the app logs here
+```
+
+### 6. nginx and HTTPS
+
+As root, create `/etc/nginx/sites-available/foodhunt`. The `root` is `public/`, never the app folder, so `.env` can't be downloaded:
+
+```nginx
+upstream foodhunt {
+  server 127.0.0.1:3000;
+}
+
+server {
+  listen 80;
+  server_name food-hunt.com www.food-hunt.com;
+  root /var/www/foodhunt/public;
+  client_max_body_size 10m;    # photo uploads are limited to 5 MB by the app
+
+  location ~ /\.(?!well-known) { deny all; }
+
+  location ^~ /assets/ {
+    expires max;
+    add_header Cache-Control "public, immutable";
+    try_files $uri =404;
+  }
+
+  location / {
+    try_files $uri @app;
+  }
+
+  location @app {
+    proxy_pass http://foodhunt;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}
+```
+
+```sh
+ln -s /etc/nginx/sites-available/foodhunt /etc/nginx/sites-enabled/
+rm -f /etc/nginx/sites-enabled/default
+nginx -t && systemctl reload nginx
+certbot --nginx -d food-hunt.com -d www.food-hunt.com   # adds HTTPS and auto-renewal
+```
+
+The app forces HTTPS, so test it at `https://food-hunt.com` once certbot has finished. `https://food-hunt.com/up` should return a green page, and `https://food-hunt.com/.env` should return 404.
+
+### Updating
+
+```sh
+sudo -iu deploy
+cd /var/www/foodhunt && export RAILS_ENV=production
+git pull
+bundle install
+bin/rails assets:precompile
+bin/rails db:migrate
+exit
+sudo systemctl restart foodhunt
+```
+
+### Notes
+
+- **Background jobs** (looking up the state and district of a restaurant) run inside the Puma process. A job still waiting during a restart is lost, and it runs again the next time that restaurant's coordinates change.
+- **Backups:** `sudo -u postgres pg_dump -Fc foodhunt_production > foodhunt-$(date +%F).dump` from a daily cron job, plus `storage/` if photos are stored locally.
+- **Demo data** in production needs `SEED_ALLOW_PRODUCTION=1 bin/rails db:seed`. Leave it out on a real site.
+
 ## Security
 
 - **Strict Content Security Policy:** nonce-only scripts, `style-src 'self'` (no inline styles anywhere), `frame-ancestors 'none'`. Only OpenStreetMap and your S3 bucket are allowed as third parties.
