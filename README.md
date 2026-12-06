@@ -104,7 +104,7 @@ SEED_REFRESH_PHOTOS=1 bin/rails db:seed    # re-pick dish photos for seeded rest
 
 ## Deploying to Ubuntu (production)
 
-This sets up one Ubuntu 24.04 server running everything: Puma (the Rails app) on `127.0.0.1:3000`, nginx in front of it with HTTPS from Let's Encrypt, PostgreSQL, and systemd to keep the app running. Replace `food-hunt.com` with your domain and point its DNS A record at the server first.
+This sets up one Ubuntu 24.04 server running everything: Puma (the Rails app) on `127.0.0.1:3000`, nginx in front of it with HTTPS from Let's Encrypt, PostgreSQL, and systemd to keep the app running. Replace `<domain>` with your domain (for example `example.com`) everywhere below and point its DNS A record at the server first.
 
 ### 1. Server packages and a user for the app
 
@@ -164,8 +164,8 @@ DB_NAME=foodhunt_production
 DB_USERNAME=foodhunt
 DB_PASSWORD=<the password from step 2>
 ACTIVE_STORAGE_SERVICE=local                   # or amazon, with the S3_* values filled in
-APP_HOST=food-hunt.com
-APP_HOSTS=food-hunt.com,www.food-hunt.com
+APP_HOST=<domain>
+APP_HOSTS=<domain>,www.<domain>
 ```
 
 Then build the assets and create the tables:
@@ -217,7 +217,7 @@ upstream foodhunt {
 
 server {
   listen 80;
-  server_name food-hunt.com www.food-hunt.com;
+  server_name <domain> www.<domain>;
   root /var/www/foodhunt/public;
   client_max_body_size 10m;    # photo uploads are limited to 5 MB by the app
 
@@ -247,10 +247,10 @@ server {
 ln -s /etc/nginx/sites-available/foodhunt /etc/nginx/sites-enabled/
 rm -f /etc/nginx/sites-enabled/default
 nginx -t && systemctl reload nginx
-certbot --nginx -d food-hunt.com -d www.food-hunt.com   # adds HTTPS and auto-renewal
+certbot --nginx -d <domain> -d www.<domain>   # adds HTTPS and auto-renewal
 ```
 
-The app forces HTTPS, so test it at `https://food-hunt.com` once certbot has finished. `https://food-hunt.com/up` should return a green page, and `https://food-hunt.com/.env` should return 404.
+The app forces HTTPS, so test it at `https://<domain>` once certbot has finished. `https://<domain>/up` should return a green page, and `https://<domain>/.env` should return 404.
 
 ### Updating
 
